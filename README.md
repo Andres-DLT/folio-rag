@@ -2,6 +2,8 @@
 
 Aplicación personal en Python y Streamlit para hacer preguntas sobre uno o varios documentos y rastrear la respuesta hasta el pasaje original. Incluye un manual ficticio de tres páginas para probar la recuperación.
 
+**Demo:** https://folio-rag-andres-dlt.streamlit.app/
+
 ## Ejecutar
 
 Con Python 3.12, desde la carpeta del proyecto:
