@@ -15,13 +15,13 @@ python -m pip install -r requirements.txt
 streamlit run app.py
 ```
 
-En Windows PowerShell, activa el entorno con `.venv\Scripts\Activate.ps1`. Abre la dirección local que imprime Streamlit. Pulsa **Abrir PDF de ejemplo** y pregunta «¿Cada cuánto se voltea el compost?». El pasaje de la página 2 indica que se voltea cada 14 días. Para consultar tus documentos, súbelos, pulsa **Indexar archivos** y elige cuáles incluir en **Consultar en**.
+En Windows PowerShell, activa el entorno con `.venv\Scripts\Activate.ps1`. Abre la dirección local que imprime Streamlit. Pulsa **Probar con el manual de ejemplo** y elige la pregunta «¿Cada cuánto se voltea el compost?». Folio muestra el pasaje de la página 2, que indica que se voltea cada 14 días. Para consultar tus documentos, adjúntalos con el botón **+** de la caja de preguntas: se indexan al enviarlos, con o sin pregunta. En la biblioteca eliges cuáles incluir en **Buscar en**.
 
 ## Activar el RAG con OpenAI y Supabase
 
 1. Crea un proyecto de Supabase y ejecuta `supabase.sql` en su SQL Editor. El script usa pgvector en el esquema `extensions`.
 2. Copia `.env.example` a `.env`. Define `OPENAI_API_KEY`, `SUPABASE_URL` y `SUPABASE_SERVICE_ROLE_KEY` (clave secreta de servidor o service_role).
-3. Reinicia Streamlit. La biblioteca mostrará **Motor semántico · OpenAI + Supabase**. Importa tus PDF.
+3. Reinicia Streamlit. La cabecera mostrará la etiqueta **OpenAI + Supabase**. Adjunta tus PDF.
 
 La aplicación envía los fragmentos a OpenAI para calcular embeddings y guarda su texto, metadatos y vectores en Supabase. Al preguntar, envía los pasajes recuperados a OpenAI para redactar la respuesta. Las claves permanecen en el servidor. La biblioteca activa y el historial duran la sesión. Al volver a subir un PDF idéntico, el índice persistente se reutiliza. El esquema está pensado para una biblioteca personal.
 
@@ -34,7 +34,8 @@ La aplicación envía los fragmentos a OpenAI para calcular embeddings y guarda 
 | Embeddings | OpenAIEmbeddings usa text-embedding-3-small con 1.536 dimensiones tanto al indexar como al consultar. Representar ambas entradas en el mismo espacio permite encontrar textos relacionados aunque empleen vocabulario distinto. |
 | Recuperación | pgvector filtra por los PDF seleccionados, calcula la distancia coseno exacta y devuelve los primeros k pasajes. La interfaz muestra 1 − distancia. Esa puntuación mide cercanía vectorial y carece de calibración como probabilidad de respuesta correcta. Un k mayor aporta contexto y aumenta el coste de generación. |
 | Conversación | Para preguntas de seguimiento, LangChain usa hasta tres intercambios de la misma selección documental para formular una consulta autónoma. GPT-4o-mini recibe la consulta y los pasajes numerados. La aplicación valida que los identificadores de la respuesta existan y muestra la página de cada fuente. |
-| Inspección | Abre **Ver recuperación** para comparar la consulta utilizada, los pasajes completos, sus páginas y su similitud con las fuentes que el modelo eligió citar. |
+| Inspección | Cada respuesta muestra el pasaje citado con su número de página y resalta las palabras que comparte con la consulta. Abre **Ver pasajes recuperados** para comparar la consulta utilizada, los pasajes completos, sus páginas y su similitud con las fuentes que el modelo eligió citar. |
+| Interfaz | El tema está en `.streamlit/config.toml`. La fuente Literata se sirve desde `static/` con licencia SIL Open Font License (`static/OFL-Literata.txt`), sin peticiones a servicios externos. |
 
 ## Demostración y evaluación sin credenciales
 

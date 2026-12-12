@@ -8,6 +8,8 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 from pypdf import PdfReader
 from sklearn.feature_extraction.text import TfidfVectorizer
 
+PALABRAS_VACIAS = "a al con de del el en es la las lo los para por que qué se un una y".split()
+
 
 def fragmentar(data, nombre):
     if len(data) > 15 * 1024**2:
@@ -35,8 +37,7 @@ def buscar_local(pregunta, trozos, k):
     if not trozos:
         return []
     vectorizador = TfidfVectorizer(strip_accents="unicode", sublinear_tf=True,
-                                   token_pattern=r"(?u)\b\w+\b",
-                                   stop_words="a al con de del el en es la las lo los para por que qué se un una y".split())
+                                   token_pattern=r"(?u)\b\w+\b", stop_words=PALABRAS_VACIAS)
     try:
         matriz = vectorizador.fit_transform([t["texto"] for t in trozos])
     except ValueError:
