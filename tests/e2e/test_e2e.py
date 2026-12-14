@@ -117,6 +117,8 @@ def test_pregunta_cita_pagina_original_y_exporta(navegador: Browser, url: str, n
                                                  tamano: dict[str, int], tmp_path: Path) -> None:
     sesion = Sesion(navegador, url, tamano)
     pagina = sesion.pagina
+    expect(pagina.get_by_text("Tus PDF no se guardan en disco ni en una base de datos").filter(visible=True)
+           .first).to_be_visible()
     sesion.auditar(f"{nombre}-1-inicio")
     pagina.get_by_role("button", name="Abrir los 4 PDF de ejemplo").click()
     pagina.get_by_role("button", name="¿Qué es ese polvo blanco en las hojas de las calabazas?").click()
@@ -169,5 +171,9 @@ def test_pdf_hostil_se_muestra_como_texto(navegador: Browser, url: str) -> None:
     expect(pasaje).to_contain_text("<script>alert('folio')</script>")
     expect(pasaje).to_contain_text("$50 por saco y $20 por kilo")
     expect(pagina.locator(".katex, script:has-text('folio')")).to_have_count(0)
+    # Subido por el visitante: se lee y se dibuja en un proceso aparte.
+    pagina.get_by_text("Ver la página original").last.click()
+    expect(pagina.get_by_role("img", name="Página 1 de bodega_con_instrucciones.pdf con el pasaje resaltado")
+           ).to_be_visible(timeout=ESPERA)
     sesion.auditar("escritorio-4-pdf-hostil")
     sesion.cerrar()

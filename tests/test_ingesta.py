@@ -3,9 +3,12 @@ import io
 import pytest
 from pypdf import PdfReader, PdfWriter
 
+from folio import aislado
 from folio.ingesta import (
     ErrorIngesta,
+    espacio_en_sesion,
     fragmentar,
+    fragmentar_aislado,
     lineas_repetidas,
     texto_para_busqueda,
     texto_para_embedding,
@@ -91,3 +94,34 @@ def test_textos_de_contexto(manual: bytes) -> None:
     fragmento = fragmentar(manual, "manual_huerto.pdf").fragmentos[1]
     assert texto_para_busqueda(fragmento).startswith("Compostaje\nEl compost")
     assert texto_para_embedding(fragmento).startswith("Documento: manual huerto\nSección: Compostaje\n\n")
+
+
+def test_tope_por_sesion() -> None:
+    mb = 1024**2
+    assert espacio_en_sesion([], 15 * mb) is None
+    assert espacio_en_sesion([mb] * 9, mb) is None
+    assert espacio_en_sesion([mb] * 10, mb) == "tu biblioteca ya tiene 10 PDF, el máximo por sesión"
+    assert espacio_en_sesion([15 * mb] * 3, 15 * mb) is None  # 60 MB justos caben
+    assert espacio_en_sesion([15 * mb] * 3, 15 * mb + 1) == ("con él, tu biblioteca pasaría de 60 MB, el máximo "
+                                                              "por sesión")
+
+
+def test_lectura_aislada(manual: bytes) -> None:
+    assert fragmentar_aislado(manual, "manual.pdf").fragmentos == fragmentar(manual, "manual.pdf").fragmentos
+    with pytest.raises(ErrorIngesta, match="15 MB"):
+        fragmentar_aislado(b"0" * (15 * 1024**2 + 1), "grande.pdf")
+
+
+@pytest.mark.parametrize(("falla", "mensaje"), [
+    (aislado.TiempoAgotado("x"), "Leerlo tomó más de 30 segundos"),
+    (aislado.MemoriaAgotada("x"), "más memoria de la permitida"),
+    (aislado.ProcesoCaido("x"), "El lector de PDF se detuvo con este archivo"),
+])
+def test_lectura_aislada_explica_cada_falla(monkeypatch: pytest.MonkeyPatch, manual: bytes,
+                                            falla: aislado.ErrorAislado, mensaje: str) -> None:
+    def fallar(*_: object, **__: object) -> None:
+        raise falla
+
+    monkeypatch.setattr(aislado, "ejecutar", fallar)
+    with pytest.raises(ErrorIngesta, match=mensaje):
+        fragmentar_aislado(manual, "manual.pdf")

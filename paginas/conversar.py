@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import html
 import logging
+from collections import OrderedDict
 from collections.abc import Mapping, Sequence
 from dataclasses import asdict
 from datetime import datetime
@@ -18,9 +19,9 @@ from PIL import Image
 from folio.busqueda import MOTOR_PREDETERMINADO, MOTORES, NOMBRES_MOTOR, UMBRALES, IndiceLocal, Motor
 from folio.config import Config, cargar
 from folio.exportar import conversacion_markdown
-from folio.ingesta import Documento, ErrorIngesta, Fragmento, fragmentar
+from folio.ingesta import Documento, ErrorIngesta, Fragmento, espacio_en_sesion, fragmentar, fragmentar_aislado
 from folio.nube import Nube
-from folio.pagina import renderizar
+from folio.pagina import renderizar, renderizar_aislado
 from folio.texto import contar, corto, md
 from folio.trazas import duracion
 from folio.vista import cita_html, marca_html, pasajes_html
@@ -38,6 +39,7 @@ SUGERENCIAS_BIBLIOTECA = ["¿Por cuánto tiempo me prestan la motocultora?",
 NO_ENCONTRE = ("No encontré un pasaje que responda a esto. Prueba con palabras que aparezcan en el documento "
                "o reformula la pregunta.")
 REPOSITORIO = "https://github.com/Andres-DLT/folio-rag"
+PAGINAS_POR_SESION = 8
 
 
 @st.cache_data(show_spinner=False)
@@ -50,18 +52,20 @@ def obtener_nube(config: Config) -> Nube:
     return Nube(config)
 
 
-@st.cache_data(max_entries=24, ttl=3600, show_spinner=False)
-def fragmentar_en_cache(huella: str, nombre: str, _data: bytes) -> Documento:
+# Entre sesiones solo se comparte lo que viene con la app. Lo que sube cada visitante se lee en un proceso aparte
+# y vive solo en su sesión, que se descarta al cerrar la página (ver aviso_privacidad).
+@st.cache_data(max_entries=8, show_spinner=False)
+def ejemplo_en_cache(huella: str, nombre: str, _data: bytes) -> Documento:
     return fragmentar(_data, nombre)
 
 
 @st.cache_resource(max_entries=16, show_spinner=False)
-def indice_en_cache(claves: tuple[str, ...], motor: Motor, _fragmentos: tuple[Fragmento, ...]) -> IndiceLocal:
+def indice_de_ejemplos(claves: tuple[str, ...], motor: Motor, _fragmentos: tuple[Fragmento, ...]) -> IndiceLocal:
     return IndiceLocal(_fragmentos, motor)
 
 
-@st.cache_data(max_entries=32, ttl=3600, show_spinner=False)
-def pagina_en_cache(doc_id: str, pagina: int, texto: str, cita: str | None, _data: bytes) -> Image.Image:
+@st.cache_data(max_entries=48, show_spinner=False)
+def pagina_de_ejemplo(doc_id: str, pagina: int, texto: str, cita: str | None, _data: bytes) -> Image.Image:
     return renderizar(_data, pagina, texto, cita)
 
 
@@ -77,6 +81,7 @@ if s.por_seleccionar:
 config = cargar()
 motor_nube: Nube | None = obtener_nube(config) if config.nube_activa else None
 HUELLAS = huellas_ejemplo()
+HUELLAS_EJEMPLO = frozenset(HUELLAS.values())
 
 
 def nombre(doc_id: str) -> str:
@@ -96,8 +101,14 @@ def agregar(lote: list[tuple[str, bytes]]) -> None:
             s.mensajes.append(evento("info", f"{etiqueta} ya estaba en tu biblioteca."))
             s.por_seleccionar.append(huella)
             continue
+        motivo = espacio_en_sesion([len(b) for b in s.pdfs.values()], len(data))
+        if motivo:
+            s.mensajes.append(evento("error", f"No se añadió {etiqueta}: {motivo}. Quita alguno en «Quitar "
+                                              "documentos» para hacer espacio."))
+            continue
         try:
-            documento = fragmentar_en_cache(huella, nombre_archivo, data)
+            documento = (ejemplo_en_cache(huella, nombre_archivo, data) if huella in HUELLAS_EJEMPLO
+                         else fragmentar_aislado(data, nombre_archivo))
         except ErrorIngesta as exc:
             s.mensajes.append(evento("error", f"No se pudo añadir {etiqueta}. {exc}"))
             continue
@@ -134,6 +145,12 @@ def quitar(doc_id: str) -> None:
     documento = s.docs.pop(doc_id)
     s.pdfs.pop(doc_id, None)
     s.seleccion = [d for d in s.seleccion if d != doc_id]
+    paginas = s.get("paginas", {})
+    for clave in [c for c in paginas if c[0] == doc_id]:
+        del paginas[clave]
+    if doc_id in s.get("indice_clave", ((), None))[0]:
+        s.pop("indice", None)
+        s.pop("indice_clave", None)
     texto = f"Quitaste {md(documento.nombre)} de la biblioteca."
     if motor_nube:
         try:
@@ -163,8 +180,7 @@ def consultar(pregunta: str, seleccion: list[str], k: int, motor: Motor) -> dict
                     "ids": [f.id for f in r.fuentes], "fuentes": [asdict(f) for f in r.fuentes],
                     "traza": r.traza.como_dict(), "hibrida": r.hibrida, "reordenada": r.reordenada,
                     "motor": config.modelo_chat}
-        fragmentos = tuple(f for d in seleccion for f in s.docs[d].fragmentos)
-        resultado = indice_en_cache(tuple(sorted(seleccion)), motor, fragmentos).buscar(pregunta, k)
+        resultado = indice_local(tuple(sorted(seleccion)), motor).buscar(pregunta, k)
         ids: list[int] = []
         if resultado.confianza == "alta":
             ids = [1]
@@ -181,14 +197,52 @@ def consultar(pregunta: str, seleccion: list[str], k: int, motor: Motor) -> dict
                                                    "las claves y que ejecutaste supabase.sql."}
 
 
+def indice_local(claves: tuple[str, ...], motor: Motor) -> IndiceLocal:
+    """Índice TF-IDF de la selección: el de los ejemplos se comparte; el de tus PDF se guarda solo en tu sesión."""
+    fragmentos = tuple(f for d in claves for f in s.docs[d].fragmentos)
+    if HUELLAS_EJEMPLO.issuperset(claves):
+        return indice_de_ejemplos(claves, motor, fragmentos)
+    if s.get("indice_clave") != (claves, motor):
+        s.indice, s.indice_clave = IndiceLocal(fragmentos, motor), (claves, motor)
+    indice: IndiceLocal = s.indice
+    return indice
+
+
+def imagen_de_pagina(hit: Mapping[str, Any], cita: str | None, data: bytes) -> Image.Image:
+    """Página original con el pasaje resaltado. Las de tus PDF se dibujan aparte y se guardan solo en tu sesión."""
+    clave = (str(hit["doc_id"]), int(hit["pagina"]), str(hit["texto"]), cita)
+    if clave[0] in HUELLAS_EJEMPLO:
+        return pagina_de_ejemplo(*clave, data)
+    paginas: OrderedDict[tuple[str, int, str, str | None], Image.Image] = s.setdefault("paginas", OrderedDict())
+    if clave not in paginas:
+        paginas[clave] = renderizar_aislado(data, *clave[1:])
+        while len(paginas) > PAGINAS_POR_SESION:
+            paginas.popitem(last=False)
+    paginas.move_to_end(clave)
+    return paginas[clave]
+
+
 def mostrar_cita(hit: dict[str, Any], consulta: str, fuente: str, clave: str, *, oracion: str | None = None,
                  recorte: int | None = None, cita: str | None = None, verificada: bool | None = None) -> None:
     st.html(cita_html(hit, consulta, fuente, oracion=oracion or cita, recorte=recorte, verificada=verificada))
     data = s.pdfs.get(hit["doc_id"])
     if data and st.toggle("Ver la página original", key=clave):
-        imagen = pagina_en_cache(hit["doc_id"], int(hit["pagina"]), hit["texto"], cita or oracion, data)
-        st.image(imagen, caption=f"{hit['nombre']}, página {hit['pagina']}", width="stretch",
-                 alt=f"Página {hit['pagina']} de {hit['nombre']} con el pasaje resaltado")
+        try:
+            imagen = imagen_de_pagina(hit, cita or oracion, data)
+        except Exception:
+            registro.exception("No se pudo dibujar la página %s de %s", hit["pagina"], hit["nombre"])
+            st.caption(":material/error: No se pudo dibujar la página original. El PDF puede estar dañado.")
+        else:
+            st.image(imagen, caption=f"{hit['nombre']}, página {hit['pagina']}", width="stretch",
+                     alt=f"Página {hit['pagina']} de {hit['nombre']} con el pasaje resaltado")
+
+
+def aviso_privacidad() -> str:
+    if motor_nube:
+        return (":material/lock: El texto de tus PDF se envía a OpenAI y se guarda en Supabase para buscarlo, "
+                "hasta que lo quites de la biblioteca.")
+    return (":material/lock: Tus PDF no se guardan en disco ni en una base de datos: viven solo en la memoria de "
+            "tu sesión y se descartan al cerrar la página.")
 
 
 def explicar_traza(turno: dict[str, Any]) -> str:
@@ -349,6 +403,8 @@ with st.sidebar:
                else "Búsqueda por similitud de texto (TF-IDF) en memoria, sin claves de API.")
     if config.configuracion_parcial:
         st.warning("Configuración parcial. Completa las tres variables para activar OpenAI y Supabase.")
+    if s.docs:  # sin documentos, el aviso ya está en la portada
+        st.caption(aviso_privacidad())
     st.caption(f"Hecho por Andres De La Torre F.  \n[Ver el código en GitHub]({REPOSITORIO})")
 
 # --- Encabezado -------------------------------------------------------------------------------------------
@@ -362,8 +418,9 @@ if not s.docs:
             abrir_ejemplos([MANUAL])
         if st.button("Abrir los 4 PDF de ejemplo", type="tertiary", icon=":material/library_books:"):
             abrir_ejemplos(BIBLIOTECA_EJEMPLO)
-    st.caption("También puedes adjuntar tus PDF con el botón + de la caja de preguntas. Hasta 15 MB y 300 páginas "
-               "por archivo.")
+    st.caption("También puedes adjuntar tus PDF con el botón + de la caja de preguntas: hasta 15 MB y 300 páginas "
+               "por archivo, y 10 PDF por sesión.")
+    st.caption(aviso_privacidad())
     st.page_link("paginas/calidad.py", label="Cómo se mide la calidad de las respuestas", icon=":material/fact_check:")
 else:
     with st.container(horizontal=True, vertical_alignment="center", gap="small"):
