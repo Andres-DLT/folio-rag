@@ -1,0 +1,47 @@
+name: Juez LLM (modo nube)
+
+# Se ejecuta a mano: consume crédito de OpenAI y escribe en Supabase. Requiere los secretos
+# OPENAI_API_KEY, SUPABASE_URL y SUPABASE_SERVICE_ROLE_KEY. Los resultados quedan como artefacto.
+on:
+  workflow_dispatch:
+    inputs:
+      modelo_juez:
+        description: Modelo que califica las respuestas (vacío para usar el mismo modelo de chat)
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  juez:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      FOLIO_MODELO_JUEZ: ${{ inputs.modelo_juez }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - run: pip install -r requirements.txt
+      - name: Comprueba que existan los secretos
+        run: |
+          for clave in OPENAI_API_KEY SUPABASE_URL SUPABASE_SERVICE_ROLE_KEY; do
+            if [ -z "${!clave}" ]; then echo "::error::Falta el secreto $clave"; exit 1; fi
+          done
+      - run: python -m folio.juez --ejecutar
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: juez
+          path: |
+            evaluacion/juez_resultados.json
+            evaluacion/etiquetas_humanas.csv
+          retention-days: 30

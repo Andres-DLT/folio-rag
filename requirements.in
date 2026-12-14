@@ -1,0 +1,11 @@
+# Dependencias de la aplicación. Edita este archivo y regenera el candado con:
+#   uv pip compile requirements.in -o requirements.txt --python-version 3.12 --python-platform x86_64-manylinux_2_28
+streamlit>=1.68,<2
+langchain-text-splitters>=1.1,<2
+langchain-openai>=1.1,<2
+tiktoken>=0.9,<1
+pypdf[crypto]>=6.1,<7
+pdfplumber>=0.11,<1
+httpx>=0.28,<1
+python-dotenv>=1.1,<2
+scikit-learn>=1.7,<2

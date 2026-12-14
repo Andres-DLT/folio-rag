@@ -1,0 +1,37 @@
+# Configuración de herramientas. Las dependencias viven en requirements.in → requirements.txt (candado).
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "UP", "SIM", "RUF", "S", "PL", "N", "C90", "BLE"]
+ignore = [
+  "RUF001", "RUF002", "RUF003",  # texto en español: comillas «», guiones y signos de apertura son intencionales
+  "PLR0913", "PLR0912", "PLR0915", "PLR0911",
+  "C901",
+  "S311",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "PLR2004", "S106", "S603", "S607", "BLE001", "N802"]
+"folio/nube.py" = ["BLE001"]  # limpieza de lotes parciales: cualquier error debe borrar lo guardado
+"paginas/conversar.py" = ["BLE001"]  # la interfaz nunca debe caerse; los errores quedan en el registro
+"folio/ingesta.py" = ["BLE001"]
+
+[tool.mypy]
+python_version = "3.12"
+files = ["folio", "paginas", "app.py", "evaluar.py", "tests"]
+disallow_untyped_defs = true
+check_untyped_defs = true
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+markers = ["e2e: pruebas de extremo a extremo en Chromium (pytest -m e2e)"]
+addopts = "-m 'not e2e' -q"
+filterwarnings = ["ignore::DeprecationWarning"]
