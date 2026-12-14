@@ -6,6 +6,7 @@ import logging
 import math
 import re
 from collections import Counter
+from collections.abc import Sequence
 from dataclasses import dataclass, field
 from hashlib import sha256
 from io import BytesIO
@@ -15,12 +16,17 @@ from typing import TypedDict
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from pypdf import PageObject, PdfReader
 
+from folio import aislado
 from folio.texto import normalizar
 
 registro = logging.getLogger(__name__)
 
 MAX_BYTES = 15 * 1024**2
 MAX_PAGINAS = 300
+MAX_DOCUMENTOS_SESION = 10
+MAX_BYTES_SESION = 60 * 1024**2
+TIEMPO_MAXIMO_LECTURA = 30
+"""Segundos para leer un PDF en el proceso aislado antes de descartarlo."""
 MAX_FRAGMENTOS = 1500
 TAMANO_FRAGMENTO = 1000
 SOLAPE = 160
@@ -221,3 +227,28 @@ def fragmentar(data: bytes, nombre: str) -> Documento:
     calidad = Calidad(paginas=len(paginas), sin_texto=tuple(sin_texto), dudosas=tuple(dudosas),
                       lineas_quitadas=quitadas)
     return Documento(doc_id=doc_id, nombre=nombre_archivo, fragmentos=fragmentos, calidad=calidad)
+
+
+def espacio_en_sesion(pesos: Sequence[int], nuevo: int) -> str | None:
+    """None si un PDF de `nuevo` bytes cabe junto a los que ya hay; si no, por qué no cabe."""
+    if len(pesos) >= MAX_DOCUMENTOS_SESION:
+        return f"tu biblioteca ya tiene {MAX_DOCUMENTOS_SESION} PDF, el máximo por sesión"
+    if sum(pesos) + nuevo > MAX_BYTES_SESION:
+        return f"con él, tu biblioteca pasaría de {MAX_BYTES_SESION >> 20} MB, el máximo por sesión"
+    return None
+
+
+def fragmentar_aislado(data: bytes, nombre: str, *, limite_s: float = TIEMPO_MAXIMO_LECTURA) -> Documento:
+    """fragmentar() en un proceso aparte: un PDF que cuelga al lector o agota la memoria se descarta con un aviso."""
+    if len(data) > MAX_BYTES:  # antes de copiar el archivo al otro proceso
+        raise ErrorIngesta("El PDF supera los 15 MB.")
+    try:
+        return aislado.ejecutar(fragmentar, data, nombre, limite_s=limite_s)
+    except aislado.TiempoAgotado:
+        raise ErrorIngesta(f"Leerlo tomó más de {limite_s:g} segundos, así que se detuvo. Puede estar dañado o "
+                           "ser demasiado complejo.") from None
+    except aislado.MemoriaAgotada:
+        raise ErrorIngesta("Leerlo necesitaba más memoria de la permitida, así que se detuvo. Puede estar "
+                           "dañado.") from None
+    except aislado.ErrorAislado:
+        raise ErrorIngesta("El lector de PDF se detuvo con este archivo. Puede estar dañado.") from None

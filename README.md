@@ -27,6 +27,8 @@ Folio es una aplicación de RAG (generación aumentada por recuperación) en Pyt
 - **Traza por consulta**: tiempo de cada etapa y, en el modo nube, tokens y costo estimado.
 - **Página Calidad** con la evaluación completa, pregunta por pregunta.
 
+En el modo demo, los PDF que subes no se guardan en disco ni en una base de datos: viven solo en la memoria de tu sesión y se descartan al cerrar la página. Solo los cuatro PDF de ejemplo se comparten entre sesiones. En el modo nube, el texto se envía a OpenAI y se guarda en Supabase hasta que lo quitas de la biblioteca.
+
 ## Resultados
 
 64 preguntas sobre cuatro PDF de ejemplo, en una división fija: 37 de desarrollo, para ajustar, y 27 de prueba, que no se usan para ajustar nada. Incluye paráfrasis, sinónimos, conjugaciones, errores de dedo, preguntas en inglés y 12 preguntas que los documentos no responden. Resultados en prueba, con k = 5:
@@ -66,6 +68,7 @@ flowchart TB
 | `folio/busqueda.py` | Índice TF-IDF local con tres motores y reglas de confianza. |
 | `folio/nube.py` | Embeddings, búsqueda híbrida, reordenado, respuesta estructurada y verificación de citas. |
 | `folio/pagina.py` | Renderiza la página con pdfplumber y pypdfium2 y resalta el pasaje. |
+| `folio/aislado.py` | Lee y dibuja cada PDF subido en un proceso aparte, con tiempo y memoria limitados. |
 | `folio/evaluacion.py`, `folio/juez.py` | Evaluación local reproducible y juez LLM del modo nube. |
 | `paginas/` | Las páginas **Preguntar** y **Calidad**. |
 
@@ -79,6 +82,7 @@ flowchart TB
 - **Citas que se verifican.** El modelo debe copiar la frase exacta que sostiene la respuesta. La aplicación la busca en el pasaje sin distinguir acentos ni puntuación y marca la que no aparece.
 - **Pasajes como datos.** Los pasajes viajan como JSON y las instrucciones del sistema piden ignorar cualquier orden dentro de ellos. Un PDF de prueba contiene una instrucción maliciosa, un `<script>` y signos de pesos: la interfaz los muestra como texto, sin ejecutar ni interpretar nada.
 - **Licencias compatibles.** La página original se dibuja con pdfplumber y pypdfium2 en lugar de PyMuPDF, cuya licencia AGPL no es compatible con publicar el proyecto bajo MIT.
+- **Lectura aislada.** Todas las sesiones de Streamlit comparten un proceso, así que un PDF que colgara al lector frenaría la app para todos. Cada PDF subido se lee en un proceso aparte, con 30 segundos y 512 MiB de memoria adicional como máximo. Un PDF de 300 páginas se lee en 1,4 s con unos 55 MiB, y cada sesión admite hasta 10 PDF o 60 MB.
 - **Accesibilidad medida.** Los textos secundarios de Streamlit usan 60 % de opacidad y no alcanzaban el contraste AA. Hoy los estados principales de la interfaz pasan axe-core con WCAG 2.2 AA, en escritorio y en móvil, dentro de CI.
 
 ## Ejecutar en local
@@ -92,7 +96,7 @@ python -m pip install -r requirements.txt
 streamlit run app.py
 ```
 
-Pulsa **Abrir los 4 PDF de ejemplo** y elige una de las preguntas sugeridas. Para usar tus documentos, adjúntalos con el botón **+** de la caja de preguntas (hasta 15 MB y 300 páginas por archivo).
+Pulsa **Abrir los 4 PDF de ejemplo** y elige una de las preguntas sugeridas. Para usar tus documentos, adjúntalos con el botón **+** de la caja de preguntas (hasta 15 MB y 300 páginas por archivo, y 10 PDF o 60 MB por sesión).
 
 ## Modo nube con OpenAI y Supabase
 
@@ -125,7 +129,7 @@ select cron.schedule('folio-purgar', '0 4 * * *', $$select public.folio_purgar(3
 
 ```bash
 python -m pip install -r requirements-dev.txt
-ruff check . && mypy && pytest           # lint, tipos y 67 pruebas, incluida la interfaz con AppTest
+ruff check . && mypy && pytest           # lint, tipos y 84 pruebas, incluida la interfaz con AppTest
 python -m folio.evaluacion               # tabla de resultados por motor y división
 python -m folio.evaluacion --verificar   # lo que corre CI
 ```

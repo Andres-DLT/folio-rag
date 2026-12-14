@@ -27,6 +27,8 @@ Folio is a RAG (retrieval-augmented generation) app built with Python and Stream
 - **Per-query trace**: time per stage and, in cloud mode, tokens and estimated cost.
 - **Quality page** (Calidad) with the full evaluation, question by question.
 
+In demo mode, the PDFs you upload aren't saved to disk or to a database: they live only in your session's memory and are discarded when you close the page. Only the four sample PDFs are shared between sessions. In cloud mode, the text is sent to OpenAI and stored in Supabase until you remove it from the library.
+
 ## Results
 
 64 questions over four sample PDFs, in a fixed split: 37 development questions for tuning and 27 test questions that are never used to tune anything. The set includes paraphrases, synonyms, inflections, typos, questions in English and 12 questions the documents don't answer. Test-split results with k = 5:
@@ -66,6 +68,7 @@ flowchart TB
 | `folio/busqueda.py` | Local TF-IDF index with three engines and confidence rules. |
 | `folio/nube.py` | Embeddings, hybrid search, reranking, structured answer and quote verification. |
 | `folio/pagina.py` | Renders the page with pdfplumber and pypdfium2 and highlights the passage. |
+| `folio/aislado.py` | Reads and renders each uploaded PDF in a separate process, with time and memory limits. |
 | `folio/evaluacion.py`, `folio/juez.py` | Reproducible local evaluation and the LLM judge for cloud mode. |
 | `paginas/` | The **Preguntar** (Ask) and **Calidad** (Quality) pages. |
 
@@ -79,6 +82,7 @@ flowchart TB
 - **Quotes that get verified.** The model must copy the exact sentence that supports the answer. The app looks for it in the passage, ignoring accents and punctuation, and flags any quote it can't find.
 - **Passages as data.** Passages are sent as JSON and the system instructions say to ignore any instruction inside them. A test PDF contains a malicious instruction, a `<script>` tag and dollar signs: the interface shows them as plain text, without running or rendering anything.
 - **Compatible licenses.** The original page is drawn with pdfplumber and pypdfium2 instead of PyMuPDF, whose AGPL license doesn't fit an MIT project.
+- **Isolated reading.** All Streamlit sessions share one process, so a PDF that hung the reader would stall the app for everyone. Each uploaded PDF is read in a separate process, with at most 30 seconds and 512 MiB of extra memory. A 300-page PDF is read in 1.4 s using about 55 MiB, and each session accepts up to 10 PDFs or 60 MB.
 - **Measured accessibility.** Streamlit's secondary text uses 60% opacity and missed AA contrast. Today the main interface states pass axe-core with WCAG 2.2 AA, on desktop and mobile, in CI.
 
 ## Run locally
@@ -92,7 +96,7 @@ python -m pip install -r requirements.txt
 streamlit run app.py
 ```
 
-Click **Abrir los 4 PDF de ejemplo** (open the 4 sample PDFs) and pick one of the suggested questions. To use your own documents, attach them with the **+** button in the question box (up to 15 MB and 300 pages per file).
+Click **Abrir los 4 PDF de ejemplo** (open the 4 sample PDFs) and pick one of the suggested questions. To use your own documents, attach them with the **+** button in the question box (up to 15 MB and 300 pages per file, and 10 PDFs or 60 MB per session).
 
 ## Cloud mode with OpenAI and Supabase
 
@@ -125,7 +129,7 @@ select cron.schedule('folio-purgar', '0 4 * * *', $$select public.folio_purgar(3
 
 ```bash
 python -m pip install -r requirements-dev.txt
-ruff check . && mypy && pytest           # lint, types and 67 tests, including the UI through AppTest
+ruff check . && mypy && pytest           # lint, types and 84 tests, including the UI through AppTest
 python -m folio.evaluacion               # results table per engine and split
 python -m folio.evaluacion --verificar   # what CI runs
 ```

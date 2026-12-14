@@ -11,12 +11,15 @@ from typing import Any
 import pdfplumber
 from PIL import Image, ImageChops, ImageDraw
 
+from folio import aislado
 from folio.texto import normalizar
 
 Caja = tuple[float, float, float, float]
 RESALTADOR_SUAVE = (251, 243, 190)
 RESALTADOR = (243, 227, 124)
 TINTA_VERDE = (47, 107, 87)
+TIEMPO_MAXIMO_PAGINA = 20
+"""Segundos para dibujar una página en el proceso aislado."""
 
 
 def _palabra(texto: str) -> str:
@@ -87,3 +90,9 @@ def renderizar(data: bytes, pagina: int, texto: str, cita: str | None = None, *,
             abajo = min(resultado.height, int(max(f[3] for f in franjas) + 90 * escala))
             resultado = resultado.crop((0, arriba, resultado.width, abajo))
         return resultado
+
+
+def renderizar_aislado(data: bytes, pagina: int, texto: str, cita: str | None = None, *,
+                       limite_s: float = TIEMPO_MAXIMO_PAGINA) -> Image.Image:
+    """renderizar() en un proceso aparte, con tiempo y memoria limitados. Lanza aislado.ErrorAislado si falla."""
+    return aislado.ejecutar(renderizar, data, pagina, texto, cita, limite_s=limite_s)

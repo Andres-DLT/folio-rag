@@ -18,6 +18,7 @@ ignore = [
 "folio/nube.py" = ["BLE001"]  # limpieza de lotes parciales: cualquier error debe borrar lo guardado
 "paginas/conversar.py" = ["BLE001"]  # la interfaz nunca debe caerse; los errores quedan en el registro
 "folio/ingesta.py" = ["BLE001"]
+"folio/aislado.py" = ["BLE001"]  # el hijo reenvía cualquier error y el padre convierte cualquier falla en ErrorAislado
 
 [tool.mypy]
 python_version = "3.12"

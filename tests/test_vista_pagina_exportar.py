@@ -6,7 +6,7 @@ import numpy as np
 from folio.busqueda import Hit
 from folio.exportar import conversacion_markdown
 from folio.ingesta import fragmentar
-from folio.pagina import cajas_del_texto, renderizar, unir_por_linea
+from folio.pagina import cajas_del_texto, renderizar, renderizar_aislado, unir_por_linea
 from folio.vista import cita_html, pasajes_html
 
 
@@ -48,6 +48,14 @@ def test_pagina_original_resaltada_y_recortada(reglamento: bytes) -> None:
     rgb = np.asarray(recortada.convert("RGB")).astype(int)
     amarillos = int(((rgb[..., 0] > 230) & (rgb[..., 1] > 210) & (rgb[..., 2] < 200)).sum())
     assert amarillos > 1000
+
+
+def test_pagina_dibujada_en_otro_proceso(reglamento: bytes) -> None:
+    fragmento = fragmentar(reglamento, "r.pdf").fragmentos[0]
+    directa = renderizar(reglamento, fragmento["pagina"], fragmento["texto"])
+    aparte = renderizar_aislado(reglamento, fragmento["pagina"], fragmento["texto"])
+    assert aparte.size == directa.size
+    assert aparte.tobytes() == directa.tobytes()
 
 
 def test_cajas_y_franjas() -> None:
