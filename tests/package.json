@@ -1,0 +1,14 @@
+{
+  "name": "folio-pruebas",
+  "private": true,
+  "type": "module",
+  "description": "Herramientas de prueba en Node: esquema SQL contra PGlite y auditoría de accesibilidad con axe-core.",
+  "scripts": {
+    "test:sql": "node sql/probar_esquema.mjs"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.3",
+    "@electric-sql/pglite-pgvector": "0.1.3",
+    "axe-core": "4.14.1"
+  }
+}

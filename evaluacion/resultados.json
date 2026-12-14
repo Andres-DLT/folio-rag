@@ -1,0 +1,4084 @@
+{
+ "corpus": [
+  "manual_huerto.pdf",
+  "reglamento_cooperativa.pdf",
+  "guia_plagas.pdf",
+  "bitacora_riego_2026.pdf"
+ ],
+ "k": 5,
+ "motor_predeterminado": "caracteres",
+ "pisos": {
+  "hit1_prueba": 0.7,
+  "errores_confiados": 0.15
+ },
+ "insignia": {
+  "hit1_prueba": "86%"
+ },
+ "motores": {
+  "caracteres": {
+   "umbrales": {
+    "minimo": 0.2,
+    "seguro": 0.2,
+    "margen": 0.005
+   },
+   "umbral_oracion": 0.77,
+   "desarrollo": {
+    "n": 37,
+    "n_respondibles": 30,
+    "n_sin_respuesta": 7,
+    "aciertos1": 26,
+    "hit1_ic95": [
+     0.7032,
+     0.9469
+    ],
+    "errores_confiados_n": 1,
+    "abstenciones_correctas_n": 6,
+    "hit1": 0.8667,
+    "hit3": 0.9,
+    "mrr": 0.8833,
+    "aciertos_confiados": 0.8333,
+    "errores_confiados": 0.027,
+    "dudosas": 0.0,
+    "abstencion_correcta": 0.8571,
+    "oracion_mostrada_n": 10,
+    "oracion_correcta_n": 10,
+    "oracion_posible_n": 25,
+    "oracion_precision": 1.0,
+    "oracion_cobertura": 0.4
+   },
+   "prueba": {
+    "n": 27,
+    "n_respondibles": 22,
+    "n_sin_respuesta": 5,
+    "aciertos1": 19,
+    "hit1_ic95": [
+     0.6666,
+     0.9525
+    ],
+    "errores_confiados_n": 2,
+    "abstenciones_correctas_n": 3,
+    "hit1": 0.8636,
+    "hit3": 0.9545,
+    "mrr": 0.9091,
+    "aciertos_confiados": 0.6818,
+    "errores_confiados": 0.0741,
+    "dudosas": 0.0,
+    "abstencion_correcta": 0.6,
+    "oracion_mostrada_n": 7,
+    "oracion_correcta_n": 7,
+    "oracion_posible_n": 15,
+    "oracion_precision": 1.0,
+    "oracion_cobertura": 0.4667
+   },
+   "por_tipo": {
+    "error de dedo": {
+     "n": 4,
+     "n_respondibles": 4,
+     "n_sin_respuesta": 0,
+     "aciertos1": 4,
+     "hit1_ic95": [
+      0.5101,
+      1.0
+     ],
+     "errores_confiados_n": 0,
+     "abstenciones_correctas_n": 0,
+     "hit1": 1.0,
+     "hit3": 1.0,
+     "mrr": 1.0,
+     "aciertos_confiados": 1.0,
+     "errores_confiados": 0.0,
+     "dudosas": 0.0,
+     "abstencion_correcta": null,
+     "oracion_mostrada_n": 2,
+     "oracion_correcta_n": 2,
+     "oracion_posible_n": 4,
+     "oracion_precision": 1.0,
+     "oracion_cobertura": 0.5
+    },
+    "exacta": {
+     "n": 10,
+     "n_respondibles": 10,
+     "n_sin_respuesta": 0,
+     "aciertos1": 10,
+     "hit1_ic95": [
+      0.7225,
+      1.0
+     ],
+     "errores_confiados_n": 0,
+     "abstenciones_correctas_n": 0,
+     "hit1": 1.0,
+     "hit3": 1.0,
+     "mrr": 1.0,
+     "aciertos_confiados": 0.9,
+     "errores_confiados": 0.0,
+     "dudosas": 0.0,
+     "abstencion_correcta": null,
+     "oracion_mostrada_n": 6,
+     "oracion_correcta_n": 6,
+     "oracion_posible_n": 9,
+     "oracion_precision": 1.0,
+     "oracion_cobertura": 0.6667
+    },
+    "flexión": {
+     "n": 6,
+     "n_respondibles": 6,
+     "n_sin_respuesta": 0,
+     "aciertos1": 6,
+     "hit1_ic95": [
+      0.6097,
+      1.0
+     ],
+     "errores_confiados_n": 0,
+     "abstenciones_correctas_n": 0,
+     "hit1": 1.0,
+     "hit3": 1.0,
+     "mrr": 1.0,
+     "aciertos_confiados": 0.8333,
+     "errores_confiados": 0.0,
+     "dudosas": 0.0,
+     "abstencion_correcta": null,
+     "oracion_mostrada_n": 0,
+     "oracion_correcta_n": 0,
+     "oracion_posible_n": 5,
+     "oracion_precision": null,
+     "oracion_cobertura": 0.0
+    },
+    "inglés": {
+     "n": 4,
+     "n_respondibles": 4,
+     "n_sin_respuesta": 0,
+     "aciertos1": 3,
+     "hit1_ic95": [
+      0.3006,
+      0.9544
+     ],
+     "errores_confiados_n": 0,
+     "abstenciones_correctas_n": 0,
+     "hit1": 0.75,
+     "hit3": 0.75,
+     "mrr": 0.75,
+     "aciertos_confiados": 0.75,
+     "errores_confiados": 0.0,
+     "dudosas": 0.0,
+     "abstencion_correcta": null,
+     "oracion_mostrada_n": 1,
+     "oracion_correcta_n": 1,
+     "oracion_posible_n": 3,
+     "oracion_precision": 1.0,
+     "oracion_cobertura": 0.3333
+    },
+    "numérica": {
+     "n": 4,
+     "n_respondibles": 4,
+     "n_sin_respuesta": 0,
+     "aciertos1": 4,
+     "hit1_ic95": [
+      0.5101,
+      1.0
+     ],
+     "errores_confiados_n": 0,
+     "abstenciones_correctas_n": 0,
+     "hit1": 1.0,
+     "hit3": 1.0,
+     "mrr": 1.0,
+     "aciertos_confiados": 1.0,
+     "errores_confiados": 0.0,
+     "dudosas": 0.0,
+     "abstencion_correcta": null,
+     "oracion_mostrada_n": 1,
+     "oracion_correcta_n": 1,
+     "oracion_posible_n": 4,
+     "oracion_precision": 1.0,
+     "oracion_cobertura": 0.25
+    },
+    "paráfrasis": {
+     "n": 17,
+     "n_respondibles": 17,
+     "n_sin_respuesta": 0,
+     "aciertos1": 15,
+     "hit1_ic95": [
+      0.6566,
+      0.9671
+     ],
+     "errores_confiados_n": 0,
+     "abstenciones_correctas_n": 0,
+     "hit1": 0.8824,
+     "hit3": 1.0,
+     "mrr": 0.9412,
+     "aciertos_confiados": 0.7647,
+     "errores_confiados": 0.0,
+     "dudosas": 0.0,
+     "abstencion_correcta": null,
+     "oracion_mostrada_n": 6,
+     "oracion_correcta_n": 6,
+     "oracion_posible_n": 13,
+     "oracion_precision": 1.0,
+     "oracion_cobertura": 0.4615
+    },
+    "sin respuesta": {
+     "n": 12,
+     "n_respondibles": 0,
+     "n_sin_respuesta": 12,
+     "aciertos1": 0,
+     "hit1_ic95": null,
+     "errores_confiados_n": 3,
+     "abstenciones_correctas_n": 9,
+     "hit1": null,
+     "hit3": null,
+     "mrr": null,
+     "aciertos_confiados": null,
+     "errores_confiados": 0.25,
+     "dudosas": 0.0,
+     "abstencion_correcta": 0.75,
+     "oracion_mostrada_n": 0,
+     "oracion_correcta_n": 0,
+     "oracion_posible_n": 0,
+     "oracion_precision": null,
+     "oracion_cobertura": null
+    },
+    "sinónimo": {
+     "n": 7,
+     "n_respondibles": 7,
+     "n_sin_respuesta": 0,
+     "aciertos1": 3,
+     "hit1_ic95": [
+      0.1582,
+      0.7495
+     ],
+     "errores_confiados_n": 0,
+     "abstenciones_correctas_n": 0,
+     "hit1": 0.4286,
+     "hit3": 0.5714,
+     "mrr": 0.5,
+     "aciertos_confiados": 0.2857,
+     "errores_confiados": 0.0,
+     "dudosas": 0.0,
+     "abstencion_correcta": null,
+     "oracion_mostrada_n": 1,
+     "oracion_correcta_n": 1,
+     "oracion_posible_n": 2,
+     "oracion_precision": 1.0,
+     "oracion_cobertura": 0.5
+    }
+   },
+   "preguntas": [
+    {
+     "id": "m01",
+     "split": "desarrollo",
+     "tipo": "exacta",
+     "pregunta": "¿Qué días se programa el riego?",
+     "esperada": [
+      "manual_huerto.pdf",
+      1
+     ],
+     "obtenida": [
+      "manual_huerto.pdf",
+      1
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.2215,
+     "margen": 0.0185
+    },
+    {
+     "id": "m02",
+     "split": "desarrollo",
+     "tipo": "exacta",
+     "pregunta": "¿Cada cuánto se voltea el compost?",
+     "esperada": [
+      "manual_huerto.pdf",
+      2
+     ],
+     "obtenida": [
+      "manual_huerto.pdf",
+      2
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.4056,
+     "margen": 0.3276
+    },
+    {
+     "id": "m03",
+     "split": "desarrollo",
+     "tipo": "exacta",
+     "pregunta": "¿Quién es responsable del inventario?",
+     "esperada": [
+      "manual_huerto.pdf",
+      3
+     ],
+     "obtenida": [
+      "manual_huerto.pdf",
+      3
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.4983,
+     "margen": 0.3297
+    },
+    {
+     "id": "m04",
+     "split": "desarrollo",
+     "tipo": "paráfrasis",
+     "pregunta": "¿Cuántos litros de agua recibe cada bancal?",
+     "esperada": [
+      "manual_huerto.pdf",
+      1
+     ],
+     "obtenida": [
+      "manual_huerto.pdf",
+      1
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.3496,
+     "margen": 0.1288
+    },
+    {
+     "id": "m05",
+     "split": "desarrollo",
+     "tipo": "paráfrasis",
+     "pregunta": "¿Dónde se guardan las herramientas?",
+     "esperada": [
+      "manual_huerto.pdf",
+      3
+     ],
+     "obtenida": [
+      "manual_huerto.pdf",
+      3
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.4083,
+     "margen": 0.1651
+    },
+    {
+     "id": "m06",
+     "split": "desarrollo",
+     "tipo": "paráfrasis",
+     "pregunta": "¿Cómo luce el compost cuando está listo?",
+     "esperada": [
+      "manual_huerto.pdf",
+      2
+     ],
+     "obtenida": [
+      "manual_huerto.pdf",
+      2
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.2978,
+     "margen": 0.1703
+    },
+    {
+     "id": "m07",
+     "split": "desarrollo",
+     "tipo": "paráfrasis",
+     "pregunta": "¿Qué proporción de hojas secas lleva la mezcla?",
+     "esperada": [
+      "manual_huerto.pdf",
+      2
+     ],
+     "obtenida": [
+      "manual_huerto.pdf",
+      2
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.2401,
+     "margen": 0.0578
+    },
+    {
+     "id": "m08",
+     "split": "desarrollo",
+     "tipo": "flexión",
+     "pregunta": "¿Cuándo riegan el huerto?",
+     "esperada": [
+      "manual_huerto.pdf",
+      1
+     ],
+     "obtenida": [
+      "manual_huerto.pdf",
+      1
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.2027,
+     "margen": 0.0546
+    },
+    {
+     "id": "m09",
+     "split": "desarrollo",
+     "tipo": "flexión",
+     "pregunta": "¿Cada cuánto hay que voltear la composta?",
+     "esperada": [
+      "manual_huerto.pdf",
+      2
+     ],
+     "obtenida": [
+      "manual_huerto.pdf",
+      2
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.3818,
+     "margen": 0.2976
+    },
+    {
+     "id": "m10",
+     "split": "desarrollo",
+     "tipo": "flexión",
+     "pregunta": "¿Quién se encarga de prestar las herramientas?",
+     "esperada": [
+      "manual_huerto.pdf",
+      3
+     ],
+     "obtenida": [
+      "manual_huerto.pdf",
+      3
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.3193,
+     "margen": 0.0463
+    },
+    {
+     "id": "m11",
+     "split": "desarrollo",
+     "tipo": "sinónimo",
+     "pregunta": "¿Con qué frecuencia se remueve el abono?",
+     "esperada": [
+      "manual_huerto.pdf",
+      2
+     ],
+     "obtenida": [
+      "bitacora_riego_2026.pdf",
+      3
+     ],
+     "rango": null,
+     "confianza": "nula",
+     "primero": 0.115,
+     "margen": 0.0003
+    },
+    {
+     "id": "m12",
+     "split": "desarrollo",
+     "tipo": "sinónimo",
+     "pregunta": "¿Qué días toca regar las plantas?",
+     "esperada": [
+      "manual_huerto.pdf",
+      1
+     ],
+     "obtenida": [
+      "guia_plagas.pdf",
+      4
+     ],
+     "rango": null,
+     "confianza": "nula",
+     "primero": 0.1732,
+     "margen": 0.0119
+    },
+    {
+     "id": "m13",
+     "split": "desarrollo",
+     "tipo": "sinónimo",
+     "pregunta": "¿Quién administra los utensilios?",
+     "esperada": [
+      "manual_huerto.pdf",
+      3
+     ],
+     "obtenida": [
+      "reglamento_cooperativa.pdf",
+      1
+     ],
+     "rango": null,
+     "confianza": "nula",
+     "primero": 0.1144,
+     "margen": 0.0445
+    },
+    {
+     "id": "m14",
+     "split": "desarrollo",
+     "tipo": "error de dedo",
+     "pregunta": "¿Cada cuanto se boltea el compos?",
+     "esperada": [
+      "manual_huerto.pdf",
+      2
+     ],
+     "obtenida": [
+      "manual_huerto.pdf",
+      2
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.3257,
+     "margen": 0.2354
+    },
+    {
+     "id": "m15",
+     "split": "desarrollo",
+     "tipo": "error de dedo",
+     "pregunta": "¿Quien es responsavle del inbentario?",
+     "esperada": [
+      "manual_huerto.pdf",
+      3
+     ],
+     "obtenida": [
+      "manual_huerto.pdf",
+      3
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.362,
+     "margen": 0.2169
+    },
+    {
+     "id": "m16",
+     "split": "desarrollo",
+     "tipo": "inglés",
+     "pregunta": "How often is the compost turned?",
+     "esperada": [
+      "manual_huerto.pdf",
+      2
+     ],
+     "obtenida": [
+      "manual_huerto.pdf",
+      2
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.3935,
+     "margen": 0.3173
+    },
+    {
+     "id": "m17",
+     "split": "desarrollo",
+     "tipo": "inglés",
+     "pregunta": "Who is in charge of the inventory?",
+     "esperada": [
+      "manual_huerto.pdf",
+      3
+     ],
+     "obtenida": [
+      "manual_huerto.pdf",
+      3
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.2194,
+     "margen": 0.1229
+    },
+    {
+     "id": "d01",
+     "split": "desarrollo",
+     "tipo": "sin respuesta",
+     "pregunta": "¿Cuál es el horario de la tienda de semillas?",
+     "esperada": null,
+     "obtenida": [
+      "reglamento_cooperativa.pdf",
+      2
+     ],
+     "rango": null,
+     "confianza": "nula",
+     "primero": 0.1258,
+     "margen": 0.0092
+    },
+    {
+     "id": "d02",
+     "split": "desarrollo",
+     "tipo": "sin respuesta",
+     "pregunta": "¿Quién fundó la cooperativa?",
+     "esperada": null,
+     "obtenida": [
+      "reglamento_cooperativa.pdf",
+      2
+     ],
+     "rango": null,
+     "confianza": "nula",
+     "primero": 0.1962,
+     "margen": 0.1258
+    },
+    {
+     "id": "d03",
+     "split": "desarrollo",
+     "tipo": "sin respuesta",
+     "pregunta": "¿Se permite fumar dentro del invernadero?",
+     "esperada": null,
+     "obtenida": [
+      "manual_huerto.pdf",
+      3
+     ],
+     "rango": null,
+     "confianza": "alta",
+     "primero": 0.265,
+     "margen": 0.095
+    },
+    {
+     "id": "d04",
+     "split": "desarrollo",
+     "tipo": "sin respuesta",
+     "pregunta": "What is the wifi password?",
+     "esperada": null,
+     "obtenida": [
+      "reglamento_cooperativa.pdf",
+      4
+     ],
+     "rango": null,
+     "confianza": "nula",
+     "primero": 0.0356,
+     "margen": 0.0024
+    },
+    {
+     "id": "r01",
+     "split": "desarrollo",
+     "tipo": "exacta",
+     "pregunta": "¿Cuánto cuesta la cuota mensual?",
+     "esperada": [
+      "reglamento_cooperativa.pdf",
+      1
+     ],
+     "obtenida": [
+      "reglamento_cooperativa.pdf",
+      1
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.2375,
+     "margen": 0.147
+    },
+    {
+     "id": "r02",
+     "split": "prueba",
+     "tipo": "paráfrasis",
+     "pregunta": "¿Cuánto hay que pagar para inscribirse?",
+     "esperada": [
+      "reglamento_cooperativa.pdf",
+      1
+     ],
+     "obtenida": [
+      "reglamento_cooperativa.pdf",
+      1
+     ],
+     "rango": 1,
+     "confianza": "nula",
+     "primero": 0.1987,
+     "margen": 0.109
+    },
+    {
+     "id": "r03",
+     "split": "prueba",
+     "tipo": "paráfrasis",
+     "pregunta": "¿Qué pasa si dejo de pagar tres meses?",
+     "esperada": [
+      "reglamento_cooperativa.pdf",
+      1
+     ],
+     "obtenida": [
+      "reglamento_cooperativa.pdf",
+      1
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.2226,
+     "margen": 0.1372
+    },
+    {
+     "id": "r04",
+     "split": "desarrollo",
+     "tipo": "exacta",
+     "pregunta": "¿Cuántos bancales puede reservar cada socio?",
+     "esperada": [
+      "reglamento_cooperativa.pdf",
+      1
+     ],
+     "obtenida": [
+      "reglamento_cooperativa.pdf",
+      1
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.5295,
+     "margen": 0.411
+    },
+    {
+     "id": "r05",
+     "split": "prueba",
+     "tipo": "paráfrasis",
+     "pregunta": "¿Cuándo abren las reservas de bancales?",
+     "esperada": [
+      "reglamento_cooperativa.pdf",
+      1
+     ],
+     "obtenida": [
+      "reglamento_cooperativa.pdf",
+      1
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.4978,
+     "margen": 0.3625
+    },
+    {
+     "id": "r06",
+     "split": "prueba",
+     "tipo": "paráfrasis",
+     "pregunta": "¿Puedo cambiar una herramienta que salió defectuosa?",
+     "esperada": [
+      "reglamento_cooperativa.pdf",
+      2
+     ],
+     "obtenida": [
+      "reglamento_cooperativa.pdf",
+      2
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.3128,
+     "margen": 0.073
+    },
+    {
+     "id": "r07",
+     "split": "desarrollo",
+     "tipo": "sinónimo",
+     "pregunta": "¿Cuánto tardan en arreglar algo que se rompió?",
+     "esperada": [
+      "reglamento_cooperativa.pdf",
+      2
+     ],
+     "obtenida": [
+      "manual_huerto.pdf",
+      3
+     ],
+     "rango": 2,
+     "confianza": "nula",
+     "primero": 0.1268,
+     "margen": 0.0154
+    },
+    {
+     "id": "r08",
+     "split": "prueba",
+     "tipo": "exacta",
+     "pregunta": "¿Quién imparte la capacitación de seguridad?",
+     "esperada": [
+      "reglamento_cooperativa.pdf",
+      3
+     ],
+     "obtenida": [
+      "reglamento_cooperativa.pdf",
+      3
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.3878,
+     "margen": 0.3033
+    },
+    {
+     "id": "r09",
+     "split": "prueba",
+     "tipo": "paráfrasis",
+     "pregunta": "¿Por cuánto tiempo me prestan la motocultora?",
+     "esperada": [
+      "reglamento_cooperativa.pdf",
+      3
+     ],
+     "obtenida": [
+      "reglamento_cooperativa.pdf",
+      3
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.2536,
+     "margen": 0.1877
+    },
+    {
+     "id": "r10",
+     "split": "desarrollo",
+     "tipo": "flexión",
+     "pregunta": "¿Qué multa cobran si devuelvo la trituradora sucia?",
+     "esperada": [
+      "reglamento_cooperativa.pdf",
+      3
+     ],
+     "obtenida": [
+      "reglamento_cooperativa.pdf",
+      3
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.278,
+     "margen": 0.1882
+    },
+    {
+     "id": "r11",
+     "split": "prueba",
+     "tipo": "paráfrasis",
+     "pregunta": "¿Cuándo es la asamblea?",
+     "esperada": [
+      "reglamento_cooperativa.pdf",
+      4
+     ],
+     "obtenida": [
+      "reglamento_cooperativa.pdf",
+      4
+     ],
+     "rango": 1,
+     "confianza": "nula",
+     "primero": 0.1912,
+     "margen": 0.0629
+    },
+    {
+     "id": "r12",
+     "split": "prueba",
+     "tipo": "sinónimo",
+     "pregunta": "¿Cuánta gente tiene que ir para que cuente una votación?",
+     "esperada": [
+      "reglamento_cooperativa.pdf",
+      4
+     ],
+     "obtenida": [
+      "reglamento_cooperativa.pdf",
+      4
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.2103,
+     "margen": 0.0636
+    },
+    {
+     "id": "r13",
+     "split": "desarrollo",
+     "tipo": "error de dedo",
+     "pregunta": "¿Se pueden usar pestisidas en el huerto?",
+     "esperada": [
+      "reglamento_cooperativa.pdf",
+      5
+     ],
+     "obtenida": [
+      "reglamento_cooperativa.pdf",
+      5
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.227,
+     "margen": 0.1175
+    },
+    {
+     "id": "r14",
+     "split": "prueba",
+     "tipo": "inglés",
+     "pregunta": "Can I bring my dog?",
+     "esperada": [
+      "reglamento_cooperativa.pdf",
+      5
+     ],
+     "obtenida": [
+      "guia_plagas.pdf",
+      3
+     ],
+     "rango": null,
+     "confianza": "nula",
+     "primero": 0.0921,
+     "margen": 0.0413
+    },
+    {
+     "id": "p01",
+     "split": "desarrollo",
+     "tipo": "exacta",
+     "pregunta": "¿Cómo se reconoce el pulgón?",
+     "esperada": [
+      "guia_plagas.pdf",
+      1
+     ],
+     "obtenida": [
+      "guia_plagas.pdf",
+      1
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.304,
+     "margen": 0.2461
+    },
+    {
+     "id": "p02",
+     "split": "prueba",
+     "tipo": "paráfrasis",
+     "pregunta": "¿Con qué se controla el pulgón?",
+     "esperada": [
+      "guia_plagas.pdf",
+      1
+     ],
+     "obtenida": [
+      "guia_plagas.pdf",
+      1
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.3454,
+     "margen": 0.2952
+    },
+    {
+     "id": "p03",
+     "split": "prueba",
+     "tipo": "sinónimo",
+     "pregunta": "¿Qué insecto ayuda contra los áfidos?",
+     "esperada": [
+      "guia_plagas.pdf",
+      1
+     ],
+     "obtenida": [
+      "guia_plagas.pdf",
+      1
+     ],
+     "rango": 1,
+     "confianza": "nula",
+     "primero": 0.1847,
+     "margen": 0.0697
+    },
+    {
+     "id": "p04",
+     "split": "desarrollo",
+     "tipo": "exacta",
+     "pregunta": "¿Cuándo aparece la mosca blanca?",
+     "esperada": [
+      "guia_plagas.pdf",
+      2
+     ],
+     "obtenida": [
+      "guia_plagas.pdf",
+      2
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.4472,
+     "margen": 0.3384
+    },
+    {
+     "id": "p05",
+     "split": "prueba",
+     "tipo": "paráfrasis",
+     "pregunta": "¿Cada cuánto se cambian las trampas amarillas?",
+     "esperada": [
+      "guia_plagas.pdf",
+      2
+     ],
+     "obtenida": [
+      "guia_plagas.pdf",
+      2
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.3988,
+     "margen": 0.3229
+    },
+    {
+     "id": "p06",
+     "split": "prueba",
+     "tipo": "numérica",
+     "pregunta": "¿Cuántas moscas por trampa hacen que se avise al técnico?",
+     "esperada": [
+      "guia_plagas.pdf",
+      2
+     ],
+     "obtenida": [
+      "guia_plagas.pdf",
+      2
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.4185,
+     "margen": 0.299
+    },
+    {
+     "id": "p07",
+     "split": "desarrollo",
+     "tipo": "paráfrasis",
+     "pregunta": "¿Qué se hace contra las babosas?",
+     "esperada": [
+      "guia_plagas.pdf",
+      3
+     ],
+     "obtenida": [
+      "guia_plagas.pdf",
+      3
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.2206,
+     "margen": 0.1042
+    },
+    {
+     "id": "p08",
+     "split": "prueba",
+     "tipo": "paráfrasis",
+     "pregunta": "¿Por qué no se usa metaldehído?",
+     "esperada": [
+      "guia_plagas.pdf",
+      3
+     ],
+     "obtenida": [
+      "guia_plagas.pdf",
+      3
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.2416,
+     "margen": 0.1934
+    },
+    {
+     "id": "p09",
+     "split": "prueba",
+     "tipo": "sinónimo",
+     "pregunta": "¿Qué es ese polvo blanco en las hojas de las calabazas?",
+     "esperada": [
+      "guia_plagas.pdf",
+      4
+     ],
+     "obtenida": [
+      "guia_plagas.pdf",
+      4
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.3966,
+     "margen": 0.2887
+    },
+    {
+     "id": "p10",
+     "split": "desarrollo",
+     "tipo": "flexión",
+     "pregunta": "¿Cómo trato el oídio?",
+     "esperada": [
+      "guia_plagas.pdf",
+      4
+     ],
+     "obtenida": [
+      "guia_plagas.pdf",
+      4
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.2543,
+     "margen": 0.1937
+    },
+    {
+     "id": "p11",
+     "split": "prueba",
+     "tipo": "error de dedo",
+     "pregunta": "¿Qué dias se revizan las plagas?",
+     "esperada": [
+      "guia_plagas.pdf",
+      4
+     ],
+     "obtenida": [
+      "guia_plagas.pdf",
+      4
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.2905,
+     "margen": 0.2043
+    },
+    {
+     "id": "b01",
+     "split": "desarrollo",
+     "tipo": "exacta",
+     "pregunta": "¿Cuándo se calibró el sensor de humedad del bancal 4?",
+     "esperada": [
+      "bitacora_riego_2026.pdf",
+      1
+     ],
+     "obtenida": [
+      "bitacora_riego_2026.pdf",
+      1
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.4845,
+     "margen": 0.3527
+    },
+    {
+     "id": "b02",
+     "split": "prueba",
+     "tipo": "numérica",
+     "pregunta": "¿A qué porcentaje de humedad se activa el riego automático?",
+     "esperada": [
+      "bitacora_riego_2026.pdf",
+      1
+     ],
+     "obtenida": [
+      "bitacora_riego_2026.pdf",
+      1
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.3693,
+     "margen": 0.1711
+    },
+    {
+     "id": "b03",
+     "split": "prueba",
+     "tipo": "paráfrasis",
+     "pregunta": "¿Cómo se cierra la válvula principal?",
+     "esperada": [
+      "bitacora_riego_2026.pdf",
+      1
+     ],
+     "obtenida": [
+      "bitacora_riego_2026.pdf",
+      1
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.3003,
+     "margen": 0.201
+    },
+    {
+     "id": "b04",
+     "split": "desarrollo",
+     "tipo": "numérica",
+     "pregunta": "¿Cuántos litros se consumieron en abril?",
+     "esperada": [
+      "bitacora_riego_2026.pdf",
+      2
+     ],
+     "obtenida": [
+      "bitacora_riego_2026.pdf",
+      2
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.369,
+     "margen": 0.2439
+    },
+    {
+     "id": "b05",
+     "split": "prueba",
+     "tipo": "paráfrasis",
+     "pregunta": "¿Qué mes se gastó más agua?",
+     "esperada": [
+      "bitacora_riego_2026.pdf",
+      2
+     ],
+     "obtenida": [
+      "reglamento_cooperativa.pdf",
+      4
+     ],
+     "rango": 2,
+     "confianza": "nula",
+     "primero": 0.0972,
+     "margen": 0.0096
+    },
+    {
+     "id": "b06",
+     "split": "prueba",
+     "tipo": "numérica",
+     "pregunta": "¿Cuánta agua cabe en la cisterna sur?",
+     "esperada": [
+      "bitacora_riego_2026.pdf",
+      2
+     ],
+     "obtenida": [
+      "bitacora_riego_2026.pdf",
+      2
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.2469,
+     "margen": 0.0696
+    },
+    {
+     "id": "b07",
+     "split": "desarrollo",
+     "tipo": "exacta",
+     "pregunta": "¿Dónde hubo una fuga en mayo?",
+     "esperada": [
+      "bitacora_riego_2026.pdf",
+      3
+     ],
+     "obtenida": [
+      "bitacora_riego_2026.pdf",
+      3
+     ],
+     "rango": 1,
+     "confianza": "nula",
+     "primero": 0.186,
+     "margen": 0.1062
+    },
+    {
+     "id": "b08",
+     "split": "prueba",
+     "tipo": "flexión",
+     "pregunta": "¿Qué falló el 18 de junio?",
+     "esperada": [
+      "bitacora_riego_2026.pdf",
+      3
+     ],
+     "obtenida": [
+      "bitacora_riego_2026.pdf",
+      3
+     ],
+     "rango": 1,
+     "confianza": "nula",
+     "primero": 0.1568,
+     "margen": 0.0726
+    },
+    {
+     "id": "b09",
+     "split": "prueba",
+     "tipo": "paráfrasis",
+     "pregunta": "¿A quién le aviso si hay un problema con el riego?",
+     "esperada": [
+      "bitacora_riego_2026.pdf",
+      3
+     ],
+     "obtenida": [
+      "manual_huerto.pdf",
+      1
+     ],
+     "rango": 2,
+     "confianza": "nula",
+     "primero": 0.191,
+     "margen": 0.0684
+    },
+    {
+     "id": "b10",
+     "split": "desarrollo",
+     "tipo": "inglés",
+     "pregunta": "How much water does the north cistern hold?",
+     "esperada": [
+      "bitacora_riego_2026.pdf",
+      2
+     ],
+     "obtenida": [
+      "bitacora_riego_2026.pdf",
+      2
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.2052,
+     "margen": 0.0383
+    },
+    {
+     "id": "t01",
+     "split": "desarrollo",
+     "tipo": "sin respuesta",
+     "pregunta": "¿Cuánto cuesta reparar la motocultora?",
+     "esperada": null,
+     "obtenida": [
+      "reglamento_cooperativa.pdf",
+      3
+     ],
+     "rango": null,
+     "confianza": "nula",
+     "primero": 0.1788,
+     "margen": 0.0853
+    },
+    {
+     "id": "t02",
+     "split": "prueba",
+     "tipo": "sin respuesta",
+     "pregunta": "¿Qué fertilizante se usa para los tomates?",
+     "esperada": null,
+     "obtenida": [
+      "manual_huerto.pdf",
+      1
+     ],
+     "rango": null,
+     "confianza": "nula",
+     "primero": 0.1324,
+     "margen": 0.0279
+    },
+    {
+     "id": "t03",
+     "split": "prueba",
+     "tipo": "sin respuesta",
+     "pregunta": "¿Quién es el presidente de la cooperativa?",
+     "esperada": null,
+     "obtenida": [
+      "reglamento_cooperativa.pdf",
+      2
+     ],
+     "rango": null,
+     "confianza": "alta",
+     "primero": 0.2281,
+     "margen": 0.0906
+    },
+    {
+     "id": "t04",
+     "split": "desarrollo",
+     "tipo": "sin respuesta",
+     "pregunta": "¿A qué hora cierra el huerto los domingos?",
+     "esperada": null,
+     "obtenida": [
+      "manual_huerto.pdf",
+      1
+     ],
+     "rango": null,
+     "confianza": "nula",
+     "primero": 0.1413,
+     "margen": 0.0319
+    },
+    {
+     "id": "t05",
+     "split": "prueba",
+     "tipo": "sin respuesta",
+     "pregunta": "¿Cuántos voluntarios hay en el turno de la tarde?",
+     "esperada": null,
+     "obtenida": [
+      "manual_huerto.pdf",
+      3
+     ],
+     "rango": null,
+     "confianza": "nula",
+     "primero": 0.157,
+     "margen": 0.0554
+    },
+    {
+     "id": "t06",
+     "split": "prueba",
+     "tipo": "sin respuesta",
+     "pregunta": "¿Se puede vender la cosecha en la tienda?",
+     "esperada": null,
+     "obtenida": [
+      "reglamento_cooperativa.pdf",
+      2
+     ],
+     "rango": null,
+     "confianza": "nula",
+     "primero": 0.1611,
+     "margen": 0.072
+    },
+    {
+     "id": "t07",
+     "split": "desarrollo",
+     "tipo": "sin respuesta",
+     "pregunta": "How many members does the cooperative have?",
+     "esperada": null,
+     "obtenida": [
+      "reglamento_cooperativa.pdf",
+      2
+     ],
+     "rango": null,
+     "confianza": "nula",
+     "primero": 0.1707,
+     "margen": 0.103
+    },
+    {
+     "id": "t08",
+     "split": "prueba",
+     "tipo": "sin respuesta",
+     "pregunta": "¿Cuál fue el consumo de agua en diciembre?",
+     "esperada": null,
+     "obtenida": [
+      "bitacora_riego_2026.pdf",
+      2
+     ],
+     "rango": null,
+     "confianza": "alta",
+     "primero": 0.2949,
+     "margen": 0.2108
+    }
+   ]
+  },
+  "palabras": {
+   "umbrales": {
+    "minimo": 0.19,
+    "seguro": 0.19,
+    "margen": 0.035
+   },
+   "umbral_oracion": 1.01,
+   "desarrollo": {
+    "n": 37,
+    "n_respondibles": 30,
+    "n_sin_respuesta": 7,
+    "aciertos1": 19,
+    "hit1_ic95": [
+     0.4551,
+     0.7813
+    ],
+    "errores_confiados_n": 0,
+    "abstenciones_correctas_n": 7,
+    "hit1": 0.6333,
+    "hit3": 0.7,
+    "mrr": 0.68,
+    "aciertos_confiados": 0.6,
+    "errores_confiados": 0.0,
+    "dudosas": 0.027,
+    "abstencion_correcta": 1.0,
+    "oracion_mostrada_n": 0,
+    "oracion_correcta_n": 0,
+    "oracion_posible_n": 18,
+    "oracion_precision": null,
+    "oracion_cobertura": 0.0
+   },
+   "prueba": {
+    "n": 27,
+    "n_respondibles": 22,
+    "n_sin_respuesta": 5,
+    "aciertos1": 17,
+    "hit1_ic95": [
+     0.5656,
+     0.8988
+    ],
+    "errores_confiados_n": 2,
+    "abstenciones_correctas_n": 4,
+    "hit1": 0.7727,
+    "hit3": 0.8636,
+    "mrr": 0.8273,
+    "aciertos_confiados": 0.6364,
+    "errores_confiados": 0.0741,
+    "dudosas": 0.0,
+    "abstencion_correcta": 0.8,
+    "oracion_mostrada_n": 0,
+    "oracion_correcta_n": 0,
+    "oracion_posible_n": 14,
+    "oracion_precision": null,
+    "oracion_cobertura": 0.0
+   },
+   "por_tipo": {
+    "error de dedo": {
+     "n": 4,
+     "n_respondibles": 4,
+     "n_sin_respuesta": 0,
+     "aciertos1": 2,
+     "hit1_ic95": [
+      0.15,
+      0.85
+     ],
+     "errores_confiados_n": 0,
+     "abstenciones_correctas_n": 0,
+     "hit1": 0.5,
+     "hit3": 0.5,
+     "mrr": 0.55,
+     "aciertos_confiados": 0.5,
+     "errores_confiados": 0.0,
+     "dudosas": 0.0,
+     "abstencion_correcta": null,
+     "oracion_mostrada_n": 0,
+     "oracion_correcta_n": 0,
+     "oracion_posible_n": 2,
+     "oracion_precision": null,
+     "oracion_cobertura": 0.0
+    },
+    "exacta": {
+     "n": 10,
+     "n_respondibles": 10,
+     "n_sin_respuesta": 0,
+     "aciertos1": 10,
+     "hit1_ic95": [
+      0.7225,
+      1.0
+     ],
+     "errores_confiados_n": 0,
+     "abstenciones_correctas_n": 0,
+     "hit1": 1.0,
+     "hit3": 1.0,
+     "mrr": 1.0,
+     "aciertos_confiados": 1.0,
+     "errores_confiados": 0.0,
+     "dudosas": 0.0,
+     "abstencion_correcta": null,
+     "oracion_mostrada_n": 0,
+     "oracion_correcta_n": 0,
+     "oracion_posible_n": 10,
+     "oracion_precision": null,
+     "oracion_cobertura": 0.0
+    },
+    "flexión": {
+     "n": 6,
+     "n_respondibles": 6,
+     "n_sin_respuesta": 0,
+     "aciertos1": 4,
+     "hit1_ic95": [
+      0.3,
+      0.9032
+     ],
+     "errores_confiados_n": 0,
+     "abstenciones_correctas_n": 0,
+     "hit1": 0.6667,
+     "hit3": 0.8333,
+     "mrr": 0.7833,
+     "aciertos_confiados": 0.5,
+     "errores_confiados": 0.0,
+     "dudosas": 0.0,
+     "abstencion_correcta": null,
+     "oracion_mostrada_n": 0,
+     "oracion_correcta_n": 0,
+     "oracion_posible_n": 3,
+     "oracion_precision": null,
+     "oracion_cobertura": 0.0
+    },
+    "inglés": {
+     "n": 4,
+     "n_respondibles": 4,
+     "n_sin_respuesta": 0,
+     "aciertos1": 1,
+     "hit1_ic95": [
+      0.0456,
+      0.6994
+     ],
+     "errores_confiados_n": 0,
+     "abstenciones_correctas_n": 0,
+     "hit1": 0.25,
+     "hit3": 0.25,
+     "mrr": 0.25,
+     "aciertos_confiados": 0.25,
+     "errores_confiados": 0.0,
+     "dudosas": 0.0,
+     "abstencion_correcta": null,
+     "oracion_mostrada_n": 0,
+     "oracion_correcta_n": 0,
+     "oracion_posible_n": 1,
+     "oracion_precision": null,
+     "oracion_cobertura": 0.0
+    },
+    "numérica": {
+     "n": 4,
+     "n_respondibles": 4,
+     "n_sin_respuesta": 0,
+     "aciertos1": 4,
+     "hit1_ic95": [
+      0.5101,
+      1.0
+     ],
+     "errores_confiados_n": 0,
+     "abstenciones_correctas_n": 0,
+     "hit1": 1.0,
+     "hit3": 1.0,
+     "mrr": 1.0,
+     "aciertos_confiados": 1.0,
+     "errores_confiados": 0.0,
+     "dudosas": 0.0,
+     "abstencion_correcta": null,
+     "oracion_mostrada_n": 0,
+     "oracion_correcta_n": 0,
+     "oracion_posible_n": 4,
+     "oracion_precision": null,
+     "oracion_cobertura": 0.0
+    },
+    "paráfrasis": {
+     "n": 17,
+     "n_respondibles": 17,
+     "n_sin_respuesta": 0,
+     "aciertos1": 13,
+     "hit1_ic95": [
+      0.5274,
+      0.9045
+     ],
+     "errores_confiados_n": 1,
+     "abstenciones_correctas_n": 0,
+     "hit1": 0.7647,
+     "hit3": 0.9412,
+     "mrr": 0.8647,
+     "aciertos_confiados": 0.6471,
+     "errores_confiados": 0.0588,
+     "dudosas": 0.0588,
+     "abstencion_correcta": null,
+     "oracion_mostrada_n": 0,
+     "oracion_correcta_n": 0,
+     "oracion_posible_n": 11,
+     "oracion_precision": null,
+     "oracion_cobertura": 0.0
+    },
+    "sin respuesta": {
+     "n": 12,
+     "n_respondibles": 0,
+     "n_sin_respuesta": 12,
+     "aciertos1": 0,
+     "hit1_ic95": null,
+     "errores_confiados_n": 1,
+     "abstenciones_correctas_n": 11,
+     "hit1": null,
+     "hit3": null,
+     "mrr": null,
+     "aciertos_confiados": null,
+     "errores_confiados": 0.0833,
+     "dudosas": 0.0,
+     "abstencion_correcta": 0.9167,
+     "oracion_mostrada_n": 0,
+     "oracion_correcta_n": 0,
+     "oracion_posible_n": 0,
+     "oracion_precision": null,
+     "oracion_cobertura": null
+    },
+    "sinónimo": {
+     "n": 7,
+     "n_respondibles": 7,
+     "n_sin_respuesta": 0,
+     "aciertos1": 2,
+     "hit1_ic95": [
+      0.0822,
+      0.6411
+     ],
+     "errores_confiados_n": 0,
+     "abstenciones_correctas_n": 0,
+     "hit1": 0.2857,
+     "hit3": 0.2857,
+     "mrr": 0.2857,
+     "aciertos_confiados": 0.1429,
+     "errores_confiados": 0.0,
+     "dudosas": 0.0,
+     "abstencion_correcta": null,
+     "oracion_mostrada_n": 0,
+     "oracion_correcta_n": 0,
+     "oracion_posible_n": 1,
+     "oracion_precision": null,
+     "oracion_cobertura": 0.0
+    }
+   },
+   "preguntas": [
+    {
+     "id": "m01",
+     "split": "desarrollo",
+     "tipo": "exacta",
+     "pregunta": "¿Qué días se programa el riego?",
+     "esperada": [
+      "manual_huerto.pdf",
+      1
+     ],
+     "obtenida": [
+      "manual_huerto.pdf",
+      1
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.308,
+     "margen": 0.0479
+    },
+    {
+     "id": "m02",
+     "split": "desarrollo",
+     "tipo": "exacta",
+     "pregunta": "¿Cada cuánto se voltea el compost?",
+     "esperada": [
+      "manual_huerto.pdf",
+      2
+     ],
+     "obtenida": [
+      "manual_huerto.pdf",
+      2
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.4265,
+     "margen": 0.3869
+    },
+    {
+     "id": "m03",
+     "split": "desarrollo",
+     "tipo": "exacta",
+     "pregunta": "¿Quién es responsable del inventario?",
+     "esperada": [
+      "manual_huerto.pdf",
+      3
+     ],
+     "obtenida": [
+      "manual_huerto.pdf",
+      3
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.3391,
+     "margen": 0.2443
+    },
+    {
+     "id": "m04",
+     "split": "desarrollo",
+     "tipo": "paráfrasis",
+     "pregunta": "¿Cuántos litros de agua recibe cada bancal?",
+     "esperada": [
+      "manual_huerto.pdf",
+      1
+     ],
+     "obtenida": [
+      "manual_huerto.pdf",
+      1
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.3995,
+     "margen": 0.1635
+    },
+    {
+     "id": "m05",
+     "split": "desarrollo",
+     "tipo": "paráfrasis",
+     "pregunta": "¿Dónde se guardan las herramientas?",
+     "esperada": [
+      "manual_huerto.pdf",
+      3
+     ],
+     "obtenida": [
+      "manual_huerto.pdf",
+      3
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.3475,
+     "margen": 0.2503
+    },
+    {
+     "id": "m06",
+     "split": "desarrollo",
+     "tipo": "paráfrasis",
+     "pregunta": "¿Cómo luce el compost cuando está listo?",
+     "esperada": [
+      "manual_huerto.pdf",
+      2
+     ],
+     "obtenida": [
+      "manual_huerto.pdf",
+      2
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.2037,
+     "margen": 0.0826
+    },
+    {
+     "id": "m07",
+     "split": "desarrollo",
+     "tipo": "paráfrasis",
+     "pregunta": "¿Qué proporción de hojas secas lleva la mezcla?",
+     "esperada": [
+      "manual_huerto.pdf",
+      2
+     ],
+     "obtenida": [
+      "guia_plagas.pdf",
+      4
+     ],
+     "rango": 2,
+     "confianza": "dudosa",
+     "primero": 0.2343,
+     "margen": 0.026
+    },
+    {
+     "id": "m08",
+     "split": "desarrollo",
+     "tipo": "flexión",
+     "pregunta": "¿Cuándo riegan el huerto?",
+     "esperada": [
+      "manual_huerto.pdf",
+      1
+     ],
+     "obtenida": [
+      "manual_huerto.pdf",
+      3
+     ],
+     "rango": 2,
+     "confianza": "nula",
+     "primero": 0.1376,
+     "margen": 0.0187
+    },
+    {
+     "id": "m09",
+     "split": "desarrollo",
+     "tipo": "flexión",
+     "pregunta": "¿Cada cuánto hay que voltear la composta?",
+     "esperada": [
+      "manual_huerto.pdf",
+      2
+     ],
+     "obtenida": [
+      "manual_huerto.pdf",
+      3
+     ],
+     "rango": 5,
+     "confianza": "nula",
+     "primero": 0.1244,
+     "margen": 0.0047
+    },
+    {
+     "id": "m10",
+     "split": "desarrollo",
+     "tipo": "flexión",
+     "pregunta": "¿Quién se encarga de prestar las herramientas?",
+     "esperada": [
+      "manual_huerto.pdf",
+      3
+     ],
+     "obtenida": [
+      "manual_huerto.pdf",
+      3
+     ],
+     "rango": 1,
+     "confianza": "nula",
+     "primero": 0.1508,
+     "margen": 0.0372
+    },
+    {
+     "id": "m11",
+     "split": "desarrollo",
+     "tipo": "sinónimo",
+     "pregunta": "¿Con qué frecuencia se remueve el abono?",
+     "esperada": [
+      "manual_huerto.pdf",
+      2
+     ],
+     "obtenida": null,
+     "rango": null,
+     "confianza": "nula",
+     "primero": 0.0,
+     "margen": 0.0
+    },
+    {
+     "id": "m12",
+     "split": "desarrollo",
+     "tipo": "sinónimo",
+     "pregunta": "¿Qué días toca regar las plantas?",
+     "esperada": [
+      "manual_huerto.pdf",
+      1
+     ],
+     "obtenida": [
+      "guia_plagas.pdf",
+      2
+     ],
+     "rango": null,
+     "confianza": "nula",
+     "primero": 0.1581,
+     "margen": 0.1026
+    },
+    {
+     "id": "m13",
+     "split": "desarrollo",
+     "tipo": "sinónimo",
+     "pregunta": "¿Quién administra los utensilios?",
+     "esperada": [
+      "manual_huerto.pdf",
+      3
+     ],
+     "obtenida": [
+      "reglamento_cooperativa.pdf",
+      1
+     ],
+     "rango": null,
+     "confianza": "nula",
+     "primero": 0.1509,
+     "margen": 0.1509
+    },
+    {
+     "id": "m14",
+     "split": "desarrollo",
+     "tipo": "error de dedo",
+     "pregunta": "¿Cada cuanto se boltea el compos?",
+     "esperada": [
+      "manual_huerto.pdf",
+      2
+     ],
+     "obtenida": [
+      "manual_huerto.pdf",
+      3
+     ],
+     "rango": 5,
+     "confianza": "nula",
+     "primero": 0.1244,
+     "margen": 0.0047
+    },
+    {
+     "id": "m15",
+     "split": "desarrollo",
+     "tipo": "error de dedo",
+     "pregunta": "¿Quien es responsavle del inbentario?",
+     "esperada": [
+      "manual_huerto.pdf",
+      3
+     ],
+     "obtenida": [
+      "reglamento_cooperativa.pdf",
+      1
+     ],
+     "rango": null,
+     "confianza": "nula",
+     "primero": 0.1509,
+     "margen": 0.1509
+    },
+    {
+     "id": "m16",
+     "split": "desarrollo",
+     "tipo": "inglés",
+     "pregunta": "How often is the compost turned?",
+     "esperada": [
+      "manual_huerto.pdf",
+      2
+     ],
+     "obtenida": [
+      "manual_huerto.pdf",
+      2
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.3691,
+     "margen": 0.3691
+    },
+    {
+     "id": "m17",
+     "split": "desarrollo",
+     "tipo": "inglés",
+     "pregunta": "Who is in charge of the inventory?",
+     "esperada": [
+      "manual_huerto.pdf",
+      3
+     ],
+     "obtenida": null,
+     "rango": null,
+     "confianza": "nula",
+     "primero": 0.0,
+     "margen": 0.0
+    },
+    {
+     "id": "d01",
+     "split": "desarrollo",
+     "tipo": "sin respuesta",
+     "pregunta": "¿Cuál es el horario de la tienda de semillas?",
+     "esperada": null,
+     "obtenida": [
+      "reglamento_cooperativa.pdf",
+      2
+     ],
+     "rango": null,
+     "confianza": "nula",
+     "primero": 0.1687,
+     "margen": 0.1687
+    },
+    {
+     "id": "d02",
+     "split": "desarrollo",
+     "tipo": "sin respuesta",
+     "pregunta": "¿Quién fundó la cooperativa?",
+     "esperada": null,
+     "obtenida": [
+      "reglamento_cooperativa.pdf",
+      2
+     ],
+     "rango": null,
+     "confianza": "nula",
+     "primero": 0.1193,
+     "margen": 0.0126
+    },
+    {
+     "id": "d03",
+     "split": "desarrollo",
+     "tipo": "sin respuesta",
+     "pregunta": "¿Se permite fumar dentro del invernadero?",
+     "esperada": null,
+     "obtenida": [
+      "manual_huerto.pdf",
+      3
+     ],
+     "rango": null,
+     "confianza": "nula",
+     "primero": 0.1878,
+     "margen": 0.0093
+    },
+    {
+     "id": "d04",
+     "split": "desarrollo",
+     "tipo": "sin respuesta",
+     "pregunta": "What is the wifi password?",
+     "esperada": null,
+     "obtenida": null,
+     "rango": null,
+     "confianza": "nula",
+     "primero": 0.0,
+     "margen": 0.0
+    },
+    {
+     "id": "r01",
+     "split": "desarrollo",
+     "tipo": "exacta",
+     "pregunta": "¿Cuánto cuesta la cuota mensual?",
+     "esperada": [
+      "reglamento_cooperativa.pdf",
+      1
+     ],
+     "obtenida": [
+      "reglamento_cooperativa.pdf",
+      1
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.2742,
+     "margen": 0.1921
+    },
+    {
+     "id": "r02",
+     "split": "prueba",
+     "tipo": "paráfrasis",
+     "pregunta": "¿Cuánto hay que pagar para inscribirse?",
+     "esperada": [
+      "reglamento_cooperativa.pdf",
+      1
+     ],
+     "obtenida": [
+      "reglamento_cooperativa.pdf",
+      1
+     ],
+     "rango": 1,
+     "confianza": "nula",
+     "primero": 0.1509,
+     "margen": 0.1509
+    },
+    {
+     "id": "r03",
+     "split": "prueba",
+     "tipo": "paráfrasis",
+     "pregunta": "¿Qué pasa si dejo de pagar tres meses?",
+     "esperada": [
+      "reglamento_cooperativa.pdf",
+      1
+     ],
+     "obtenida": [
+      "reglamento_cooperativa.pdf",
+      1
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.226,
+     "margen": 0.1003
+    },
+    {
+     "id": "r04",
+     "split": "desarrollo",
+     "tipo": "exacta",
+     "pregunta": "¿Cuántos bancales puede reservar cada socio?",
+     "esperada": [
+      "reglamento_cooperativa.pdf",
+      1
+     ],
+     "obtenida": [
+      "reglamento_cooperativa.pdf",
+      1
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.5301,
+     "margen": 0.4423
+    },
+    {
+     "id": "r05",
+     "split": "prueba",
+     "tipo": "paráfrasis",
+     "pregunta": "¿Cuándo abren las reservas de bancales?",
+     "esperada": [
+      "reglamento_cooperativa.pdf",
+      1
+     ],
+     "obtenida": [
+      "reglamento_cooperativa.pdf",
+      1
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.4244,
+     "margen": 0.3487
+    },
+    {
+     "id": "r06",
+     "split": "prueba",
+     "tipo": "paráfrasis",
+     "pregunta": "¿Puedo cambiar una herramienta que salió defectuosa?",
+     "esperada": [
+      "reglamento_cooperativa.pdf",
+      2
+     ],
+     "obtenida": [
+      "reglamento_cooperativa.pdf",
+      2
+     ],
+     "rango": 1,
+     "confianza": "nula",
+     "primero": 0.1687,
+     "margen": 0.1687
+    },
+    {
+     "id": "r07",
+     "split": "desarrollo",
+     "tipo": "sinónimo",
+     "pregunta": "¿Cuánto tardan en arreglar algo que se rompió?",
+     "esperada": [
+      "reglamento_cooperativa.pdf",
+      2
+     ],
+     "obtenida": null,
+     "rango": null,
+     "confianza": "nula",
+     "primero": 0.0,
+     "margen": 0.0
+    },
+    {
+     "id": "r08",
+     "split": "prueba",
+     "tipo": "exacta",
+     "pregunta": "¿Quién imparte la capacitación de seguridad?",
+     "esperada": [
+      "reglamento_cooperativa.pdf",
+      3
+     ],
+     "obtenida": [
+      "reglamento_cooperativa.pdf",
+      3
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.2866,
+     "margen": 0.2112
+    },
+    {
+     "id": "r09",
+     "split": "prueba",
+     "tipo": "paráfrasis",
+     "pregunta": "¿Por cuánto tiempo me prestan la motocultora?",
+     "esperada": [
+      "reglamento_cooperativa.pdf",
+      3
+     ],
+     "obtenida": [
+      "reglamento_cooperativa.pdf",
+      3
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.2195,
+     "margen": 0.2195
+    },
+    {
+     "id": "r10",
+     "split": "desarrollo",
+     "tipo": "flexión",
+     "pregunta": "¿Qué multa cobran si devuelvo la trituradora sucia?",
+     "esperada": [
+      "reglamento_cooperativa.pdf",
+      3
+     ],
+     "obtenida": [
+      "reglamento_cooperativa.pdf",
+      3
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.2878,
+     "margen": 0.2344
+    },
+    {
+     "id": "r11",
+     "split": "prueba",
+     "tipo": "paráfrasis",
+     "pregunta": "¿Cuándo es la asamblea?",
+     "esperada": [
+      "reglamento_cooperativa.pdf",
+      4
+     ],
+     "obtenida": [
+      "guia_plagas.pdf",
+      2
+     ],
+     "rango": 5,
+     "confianza": "nula",
+     "primero": 0.1168,
+     "margen": 0.0054
+    },
+    {
+     "id": "r12",
+     "split": "prueba",
+     "tipo": "sinónimo",
+     "pregunta": "¿Cuánta gente tiene que ir para que cuente una votación?",
+     "esperada": [
+      "reglamento_cooperativa.pdf",
+      4
+     ],
+     "obtenida": [
+      "reglamento_cooperativa.pdf",
+      4
+     ],
+     "rango": 1,
+     "confianza": "nula",
+     "primero": 0.165,
+     "margen": 0.165
+    },
+    {
+     "id": "r13",
+     "split": "desarrollo",
+     "tipo": "error de dedo",
+     "pregunta": "¿Se pueden usar pestisidas en el huerto?",
+     "esperada": [
+      "reglamento_cooperativa.pdf",
+      5
+     ],
+     "obtenida": [
+      "reglamento_cooperativa.pdf",
+      5
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.1918,
+     "margen": 0.0463
+    },
+    {
+     "id": "r14",
+     "split": "prueba",
+     "tipo": "inglés",
+     "pregunta": "Can I bring my dog?",
+     "esperada": [
+      "reglamento_cooperativa.pdf",
+      5
+     ],
+     "obtenida": null,
+     "rango": null,
+     "confianza": "nula",
+     "primero": 0.0,
+     "margen": 0.0
+    },
+    {
+     "id": "p01",
+     "split": "desarrollo",
+     "tipo": "exacta",
+     "pregunta": "¿Cómo se reconoce el pulgón?",
+     "esperada": [
+      "guia_plagas.pdf",
+      1
+     ],
+     "obtenida": [
+      "guia_plagas.pdf",
+      1
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.2747,
+     "margen": 0.1851
+    },
+    {
+     "id": "p02",
+     "split": "prueba",
+     "tipo": "paráfrasis",
+     "pregunta": "¿Con qué se controla el pulgón?",
+     "esperada": [
+      "guia_plagas.pdf",
+      1
+     ],
+     "obtenida": [
+      "guia_plagas.pdf",
+      1
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.3365,
+     "margen": 0.3365
+    },
+    {
+     "id": "p03",
+     "split": "prueba",
+     "tipo": "sinónimo",
+     "pregunta": "¿Qué insecto ayuda contra los áfidos?",
+     "esperada": [
+      "guia_plagas.pdf",
+      1
+     ],
+     "obtenida": null,
+     "rango": null,
+     "confianza": "nula",
+     "primero": 0.0,
+     "margen": 0.0
+    },
+    {
+     "id": "p04",
+     "split": "desarrollo",
+     "tipo": "exacta",
+     "pregunta": "¿Cuándo aparece la mosca blanca?",
+     "esperada": [
+      "guia_plagas.pdf",
+      2
+     ],
+     "obtenida": [
+      "guia_plagas.pdf",
+      2
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.4765,
+     "margen": 0.409
+    },
+    {
+     "id": "p05",
+     "split": "prueba",
+     "tipo": "paráfrasis",
+     "pregunta": "¿Cada cuánto se cambian las trampas amarillas?",
+     "esperada": [
+      "guia_plagas.pdf",
+      2
+     ],
+     "obtenida": [
+      "guia_plagas.pdf",
+      2
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.3224,
+     "margen": 0.2895
+    },
+    {
+     "id": "p06",
+     "split": "prueba",
+     "tipo": "numérica",
+     "pregunta": "¿Cuántas moscas por trampa hacen que se avise al técnico?",
+     "esperada": [
+      "guia_plagas.pdf",
+      2
+     ],
+     "obtenida": [
+      "guia_plagas.pdf",
+      2
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.2692,
+     "margen": 0.145
+    },
+    {
+     "id": "p07",
+     "split": "desarrollo",
+     "tipo": "paráfrasis",
+     "pregunta": "¿Qué se hace contra las babosas?",
+     "esperada": [
+      "guia_plagas.pdf",
+      3
+     ],
+     "obtenida": [
+      "guia_plagas.pdf",
+      3
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.2888,
+     "margen": 0.2888
+    },
+    {
+     "id": "p08",
+     "split": "prueba",
+     "tipo": "paráfrasis",
+     "pregunta": "¿Por qué no se usa metaldehído?",
+     "esperada": [
+      "guia_plagas.pdf",
+      3
+     ],
+     "obtenida": [
+      "guia_plagas.pdf",
+      3
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.217,
+     "margen": 0.1268
+    },
+    {
+     "id": "p09",
+     "split": "prueba",
+     "tipo": "sinónimo",
+     "pregunta": "¿Qué es ese polvo blanco en las hojas de las calabazas?",
+     "esperada": [
+      "guia_plagas.pdf",
+      4
+     ],
+     "obtenida": [
+      "guia_plagas.pdf",
+      4
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.304,
+     "margen": 0.214
+    },
+    {
+     "id": "p10",
+     "split": "desarrollo",
+     "tipo": "flexión",
+     "pregunta": "¿Cómo trato el oídio?",
+     "esperada": [
+      "guia_plagas.pdf",
+      4
+     ],
+     "obtenida": [
+      "guia_plagas.pdf",
+      4
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.2375,
+     "margen": 0.1278
+    },
+    {
+     "id": "p11",
+     "split": "prueba",
+     "tipo": "error de dedo",
+     "pregunta": "¿Qué dias se revizan las plagas?",
+     "esperada": [
+      "guia_plagas.pdf",
+      4
+     ],
+     "obtenida": [
+      "guia_plagas.pdf",
+      4
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.2189,
+     "margen": 0.1635
+    },
+    {
+     "id": "b01",
+     "split": "desarrollo",
+     "tipo": "exacta",
+     "pregunta": "¿Cuándo se calibró el sensor de humedad del bancal 4?",
+     "esperada": [
+      "bitacora_riego_2026.pdf",
+      1
+     ],
+     "obtenida": [
+      "bitacora_riego_2026.pdf",
+      1
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.4373,
+     "margen": 0.3761
+    },
+    {
+     "id": "b02",
+     "split": "prueba",
+     "tipo": "numérica",
+     "pregunta": "¿A qué porcentaje de humedad se activa el riego automático?",
+     "esperada": [
+      "bitacora_riego_2026.pdf",
+      1
+     ],
+     "obtenida": [
+      "bitacora_riego_2026.pdf",
+      1
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.3879,
+     "margen": 0.2337
+    },
+    {
+     "id": "b03",
+     "split": "prueba",
+     "tipo": "paráfrasis",
+     "pregunta": "¿Cómo se cierra la válvula principal?",
+     "esperada": [
+      "bitacora_riego_2026.pdf",
+      1
+     ],
+     "obtenida": [
+      "bitacora_riego_2026.pdf",
+      1
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.2439,
+     "margen": 0.164
+    },
+    {
+     "id": "b04",
+     "split": "desarrollo",
+     "tipo": "numérica",
+     "pregunta": "¿Cuántos litros se consumieron en abril?",
+     "esperada": [
+      "bitacora_riego_2026.pdf",
+      2
+     ],
+     "obtenida": [
+      "bitacora_riego_2026.pdf",
+      2
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.3541,
+     "margen": 0.2239
+    },
+    {
+     "id": "b05",
+     "split": "prueba",
+     "tipo": "paráfrasis",
+     "pregunta": "¿Qué mes se gastó más agua?",
+     "esperada": [
+      "bitacora_riego_2026.pdf",
+      2
+     ],
+     "obtenida": [
+      "reglamento_cooperativa.pdf",
+      4
+     ],
+     "rango": 2,
+     "confianza": "nula",
+     "primero": 0.1614,
+     "margen": 0.0389
+    },
+    {
+     "id": "b06",
+     "split": "prueba",
+     "tipo": "numérica",
+     "pregunta": "¿Cuánta agua cabe en la cisterna sur?",
+     "esperada": [
+      "bitacora_riego_2026.pdf",
+      2
+     ],
+     "obtenida": [
+      "bitacora_riego_2026.pdf",
+      2
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.2562,
+     "margen": 0.1594
+    },
+    {
+     "id": "b07",
+     "split": "desarrollo",
+     "tipo": "exacta",
+     "pregunta": "¿Dónde hubo una fuga en mayo?",
+     "esperada": [
+      "bitacora_riego_2026.pdf",
+      3
+     ],
+     "obtenida": [
+      "bitacora_riego_2026.pdf",
+      3
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.2464,
+     "margen": 0.1097
+    },
+    {
+     "id": "b08",
+     "split": "prueba",
+     "tipo": "flexión",
+     "pregunta": "¿Qué falló el 18 de junio?",
+     "esperada": [
+      "bitacora_riego_2026.pdf",
+      3
+     ],
+     "obtenida": [
+      "bitacora_riego_2026.pdf",
+      3
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.2464,
+     "margen": 0.1656
+    },
+    {
+     "id": "b09",
+     "split": "prueba",
+     "tipo": "paráfrasis",
+     "pregunta": "¿A quién le aviso si hay un problema con el riego?",
+     "esperada": [
+      "bitacora_riego_2026.pdf",
+      3
+     ],
+     "obtenida": [
+      "manual_huerto.pdf",
+      1
+     ],
+     "rango": 2,
+     "confianza": "alta",
+     "primero": 0.2737,
+     "margen": 0.1382
+    },
+    {
+     "id": "b10",
+     "split": "desarrollo",
+     "tipo": "inglés",
+     "pregunta": "How much water does the north cistern hold?",
+     "esperada": [
+      "bitacora_riego_2026.pdf",
+      2
+     ],
+     "obtenida": null,
+     "rango": null,
+     "confianza": "nula",
+     "primero": 0.0,
+     "margen": 0.0
+    },
+    {
+     "id": "t01",
+     "split": "desarrollo",
+     "tipo": "sin respuesta",
+     "pregunta": "¿Cuánto cuesta reparar la motocultora?",
+     "esperada": null,
+     "obtenida": [
+      "reglamento_cooperativa.pdf",
+      3
+     ],
+     "rango": null,
+     "confianza": "nula",
+     "primero": 0.1552,
+     "margen": 0.1552
+    },
+    {
+     "id": "t02",
+     "split": "prueba",
+     "tipo": "sin respuesta",
+     "pregunta": "¿Qué fertilizante se usa para los tomates?",
+     "esperada": null,
+     "obtenida": null,
+     "rango": null,
+     "confianza": "nula",
+     "primero": 0.0,
+     "margen": 0.0
+    },
+    {
+     "id": "t03",
+     "split": "prueba",
+     "tipo": "sin respuesta",
+     "pregunta": "¿Quién es el presidente de la cooperativa?",
+     "esperada": null,
+     "obtenida": [
+      "reglamento_cooperativa.pdf",
+      2
+     ],
+     "rango": null,
+     "confianza": "nula",
+     "primero": 0.1193,
+     "margen": 0.0126
+    },
+    {
+     "id": "t04",
+     "split": "desarrollo",
+     "tipo": "sin respuesta",
+     "pregunta": "¿A qué hora cierra el huerto los domingos?",
+     "esperada": null,
+     "obtenida": [
+      "bitacora_riego_2026.pdf",
+      1
+     ],
+     "rango": null,
+     "confianza": "nula",
+     "primero": 0.1345,
+     "margen": 0.0073
+    },
+    {
+     "id": "t05",
+     "split": "prueba",
+     "tipo": "sin respuesta",
+     "pregunta": "¿Cuántos voluntarios hay en el turno de la tarde?",
+     "esperada": null,
+     "obtenida": null,
+     "rango": null,
+     "confianza": "nula",
+     "primero": 0.0,
+     "margen": 0.0
+    },
+    {
+     "id": "t06",
+     "split": "prueba",
+     "tipo": "sin respuesta",
+     "pregunta": "¿Se puede vender la cosecha en la tienda?",
+     "esperada": null,
+     "obtenida": [
+      "reglamento_cooperativa.pdf",
+      1
+     ],
+     "rango": null,
+     "confianza": "nula",
+     "primero": 0.145,
+     "margen": 0.0181
+    },
+    {
+     "id": "t07",
+     "split": "desarrollo",
+     "tipo": "sin respuesta",
+     "pregunta": "How many members does the cooperative have?",
+     "esperada": null,
+     "obtenida": null,
+     "rango": null,
+     "confianza": "nula",
+     "primero": 0.0,
+     "margen": 0.0
+    },
+    {
+     "id": "t08",
+     "split": "prueba",
+     "tipo": "sin respuesta",
+     "pregunta": "¿Cuál fue el consumo de agua en diciembre?",
+     "esperada": null,
+     "obtenida": [
+      "bitacora_riego_2026.pdf",
+      2
+     ],
+     "rango": null,
+     "confianza": "alta",
+     "primero": 0.3218,
+     "margen": 0.2354
+    }
+   ]
+  },
+  "mezcla": {
+   "umbrales": {
+    "minimo": 0.17,
+    "seguro": 0.17,
+    "margen": 0.005
+   },
+   "umbral_oracion": 0.9,
+   "desarrollo": {
+    "n": 37,
+    "n_respondibles": 30,
+    "n_sin_respuesta": 7,
+    "aciertos1": 26,
+    "hit1_ic95": [
+     0.7032,
+     0.9469
+    ],
+    "errores_confiados_n": 1,
+    "abstenciones_correctas_n": 6,
+    "hit1": 0.8667,
+    "hit3": 0.9,
+    "mrr": 0.8833,
+    "aciertos_confiados": 0.7667,
+    "errores_confiados": 0.027,
+    "dudosas": 0.0,
+    "abstencion_correcta": 0.8571,
+    "oracion_mostrada_n": 9,
+    "oracion_correcta_n": 9,
+    "oracion_posible_n": 23,
+    "oracion_precision": 1.0,
+    "oracion_cobertura": 0.3913
+   },
+   "prueba": {
+    "n": 27,
+    "n_respondibles": 22,
+    "n_sin_respuesta": 5,
+    "aciertos1": 19,
+    "hit1_ic95": [
+     0.6666,
+     0.9525
+    ],
+    "errores_confiados_n": 3,
+    "abstenciones_correctas_n": 3,
+    "hit1": 0.8636,
+    "hit3": 0.9545,
+    "mrr": 0.9091,
+    "aciertos_confiados": 0.7727,
+    "errores_confiados": 0.1111,
+    "dudosas": 0.0,
+    "abstencion_correcta": 0.6,
+    "oracion_mostrada_n": 7,
+    "oracion_correcta_n": 7,
+    "oracion_posible_n": 17,
+    "oracion_precision": 1.0,
+    "oracion_cobertura": 0.4118
+   },
+   "por_tipo": {
+    "error de dedo": {
+     "n": 4,
+     "n_respondibles": 4,
+     "n_sin_respuesta": 0,
+     "aciertos1": 4,
+     "hit1_ic95": [
+      0.5101,
+      1.0
+     ],
+     "errores_confiados_n": 0,
+     "abstenciones_correctas_n": 0,
+     "hit1": 1.0,
+     "hit3": 1.0,
+     "mrr": 1.0,
+     "aciertos_confiados": 1.0,
+     "errores_confiados": 0.0,
+     "dudosas": 0.0,
+     "abstencion_correcta": null,
+     "oracion_mostrada_n": 1,
+     "oracion_correcta_n": 1,
+     "oracion_posible_n": 4,
+     "oracion_precision": 1.0,
+     "oracion_cobertura": 0.25
+    },
+    "exacta": {
+     "n": 10,
+     "n_respondibles": 10,
+     "n_sin_respuesta": 0,
+     "aciertos1": 10,
+     "hit1_ic95": [
+      0.7225,
+      1.0
+     ],
+     "errores_confiados_n": 0,
+     "abstenciones_correctas_n": 0,
+     "hit1": 1.0,
+     "hit3": 1.0,
+     "mrr": 1.0,
+     "aciertos_confiados": 1.0,
+     "errores_confiados": 0.0,
+     "dudosas": 0.0,
+     "abstencion_correcta": null,
+     "oracion_mostrada_n": 7,
+     "oracion_correcta_n": 7,
+     "oracion_posible_n": 10,
+     "oracion_precision": 1.0,
+     "oracion_cobertura": 0.7
+    },
+    "flexión": {
+     "n": 6,
+     "n_respondibles": 6,
+     "n_sin_respuesta": 0,
+     "aciertos1": 6,
+     "hit1_ic95": [
+      0.6097,
+      1.0
+     ],
+     "errores_confiados_n": 0,
+     "abstenciones_correctas_n": 0,
+     "hit1": 1.0,
+     "hit3": 1.0,
+     "mrr": 1.0,
+     "aciertos_confiados": 0.8333,
+     "errores_confiados": 0.0,
+     "dudosas": 0.0,
+     "abstencion_correcta": null,
+     "oracion_mostrada_n": 1,
+     "oracion_correcta_n": 1,
+     "oracion_posible_n": 5,
+     "oracion_precision": 1.0,
+     "oracion_cobertura": 0.2
+    },
+    "inglés": {
+     "n": 4,
+     "n_respondibles": 4,
+     "n_sin_respuesta": 0,
+     "aciertos1": 3,
+     "hit1_ic95": [
+      0.3006,
+      0.9544
+     ],
+     "errores_confiados_n": 0,
+     "abstenciones_correctas_n": 0,
+     "hit1": 0.75,
+     "hit3": 0.75,
+     "mrr": 0.75,
+     "aciertos_confiados": 0.25,
+     "errores_confiados": 0.0,
+     "dudosas": 0.0,
+     "abstencion_correcta": null,
+     "oracion_mostrada_n": 0,
+     "oracion_correcta_n": 0,
+     "oracion_posible_n": 1,
+     "oracion_precision": null,
+     "oracion_cobertura": 0.0
+    },
+    "numérica": {
+     "n": 4,
+     "n_respondibles": 4,
+     "n_sin_respuesta": 0,
+     "aciertos1": 4,
+     "hit1_ic95": [
+      0.5101,
+      1.0
+     ],
+     "errores_confiados_n": 0,
+     "abstenciones_correctas_n": 0,
+     "hit1": 1.0,
+     "hit3": 1.0,
+     "mrr": 1.0,
+     "aciertos_confiados": 1.0,
+     "errores_confiados": 0.0,
+     "dudosas": 0.0,
+     "abstencion_correcta": null,
+     "oracion_mostrada_n": 1,
+     "oracion_correcta_n": 1,
+     "oracion_posible_n": 4,
+     "oracion_precision": 1.0,
+     "oracion_cobertura": 0.25
+    },
+    "paráfrasis": {
+     "n": 17,
+     "n_respondibles": 17,
+     "n_sin_respuesta": 0,
+     "aciertos1": 15,
+     "hit1_ic95": [
+      0.6566,
+      0.9671
+     ],
+     "errores_confiados_n": 1,
+     "abstenciones_correctas_n": 0,
+     "hit1": 0.8824,
+     "hit3": 1.0,
+     "mrr": 0.9412,
+     "aciertos_confiados": 0.8235,
+     "errores_confiados": 0.0588,
+     "dudosas": 0.0,
+     "abstencion_correcta": null,
+     "oracion_mostrada_n": 6,
+     "oracion_correcta_n": 6,
+     "oracion_posible_n": 14,
+     "oracion_precision": 1.0,
+     "oracion_cobertura": 0.4286
+    },
+    "sin respuesta": {
+     "n": 12,
+     "n_respondibles": 0,
+     "n_sin_respuesta": 12,
+     "aciertos1": 0,
+     "hit1_ic95": null,
+     "errores_confiados_n": 3,
+     "abstenciones_correctas_n": 9,
+     "hit1": null,
+     "hit3": null,
+     "mrr": null,
+     "aciertos_confiados": null,
+     "errores_confiados": 0.25,
+     "dudosas": 0.0,
+     "abstencion_correcta": 0.75,
+     "oracion_mostrada_n": 0,
+     "oracion_correcta_n": 0,
+     "oracion_posible_n": 0,
+     "oracion_precision": null,
+     "oracion_cobertura": null
+    },
+    "sinónimo": {
+     "n": 7,
+     "n_respondibles": 7,
+     "n_sin_respuesta": 0,
+     "aciertos1": 3,
+     "hit1_ic95": [
+      0.1582,
+      0.7495
+     ],
+     "errores_confiados_n": 0,
+     "abstenciones_correctas_n": 0,
+     "hit1": 0.4286,
+     "hit3": 0.5714,
+     "mrr": 0.5,
+     "aciertos_confiados": 0.2857,
+     "errores_confiados": 0.0,
+     "dudosas": 0.0,
+     "abstencion_correcta": null,
+     "oracion_mostrada_n": 0,
+     "oracion_correcta_n": 0,
+     "oracion_posible_n": 2,
+     "oracion_precision": null,
+     "oracion_cobertura": 0.0
+    }
+   },
+   "preguntas": [
+    {
+     "id": "m01",
+     "split": "desarrollo",
+     "tipo": "exacta",
+     "pregunta": "¿Qué días se programa el riego?",
+     "esperada": [
+      "manual_huerto.pdf",
+      1
+     ],
+     "obtenida": [
+      "manual_huerto.pdf",
+      1
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.2648,
+     "margen": 0.0332
+    },
+    {
+     "id": "m02",
+     "split": "desarrollo",
+     "tipo": "exacta",
+     "pregunta": "¿Cada cuánto se voltea el compost?",
+     "esperada": [
+      "manual_huerto.pdf",
+      2
+     ],
+     "obtenida": [
+      "manual_huerto.pdf",
+      2
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.4161,
+     "margen": 0.3708
+    },
+    {
+     "id": "m03",
+     "split": "desarrollo",
+     "tipo": "exacta",
+     "pregunta": "¿Quién es responsable del inventario?",
+     "esperada": [
+      "manual_huerto.pdf",
+      3
+     ],
+     "obtenida": [
+      "manual_huerto.pdf",
+      3
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.4187,
+     "margen": 0.297
+    },
+    {
+     "id": "m04",
+     "split": "desarrollo",
+     "tipo": "paráfrasis",
+     "pregunta": "¿Cuántos litros de agua recibe cada bancal?",
+     "esperada": [
+      "manual_huerto.pdf",
+      1
+     ],
+     "obtenida": [
+      "manual_huerto.pdf",
+      1
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.3746,
+     "margen": 0.1462
+    },
+    {
+     "id": "m05",
+     "split": "desarrollo",
+     "tipo": "paráfrasis",
+     "pregunta": "¿Dónde se guardan las herramientas?",
+     "esperada": [
+      "manual_huerto.pdf",
+      3
+     ],
+     "obtenida": [
+      "manual_huerto.pdf",
+      3
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.3779,
+     "margen": 0.2077
+    },
+    {
+     "id": "m06",
+     "split": "desarrollo",
+     "tipo": "paráfrasis",
+     "pregunta": "¿Cómo luce el compost cuando está listo?",
+     "esperada": [
+      "manual_huerto.pdf",
+      2
+     ],
+     "obtenida": [
+      "manual_huerto.pdf",
+      2
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.2508,
+     "margen": 0.1265
+    },
+    {
+     "id": "m07",
+     "split": "desarrollo",
+     "tipo": "paráfrasis",
+     "pregunta": "¿Qué proporción de hojas secas lleva la mezcla?",
+     "esperada": [
+      "manual_huerto.pdf",
+      2
+     ],
+     "obtenida": [
+      "manual_huerto.pdf",
+      2
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.2242,
+     "margen": 0.0159
+    },
+    {
+     "id": "m08",
+     "split": "desarrollo",
+     "tipo": "flexión",
+     "pregunta": "¿Cuándo riegan el huerto?",
+     "esperada": [
+      "manual_huerto.pdf",
+      1
+     ],
+     "obtenida": [
+      "manual_huerto.pdf",
+      1
+     ],
+     "rango": 1,
+     "confianza": "nula",
+     "primero": 0.1607,
+     "margen": 0.031
+    },
+    {
+     "id": "m09",
+     "split": "desarrollo",
+     "tipo": "flexión",
+     "pregunta": "¿Cada cuánto hay que voltear la composta?",
+     "esperada": [
+      "manual_huerto.pdf",
+      2
+     ],
+     "obtenida": [
+      "manual_huerto.pdf",
+      2
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.2427,
+     "margen": 0.1472
+    },
+    {
+     "id": "m10",
+     "split": "desarrollo",
+     "tipo": "flexión",
+     "pregunta": "¿Quién se encarga de prestar las herramientas?",
+     "esperada": [
+      "manual_huerto.pdf",
+      3
+     ],
+     "obtenida": [
+      "manual_huerto.pdf",
+      3
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.235,
+     "margen": 0.0499
+    },
+    {
+     "id": "m11",
+     "split": "desarrollo",
+     "tipo": "sinónimo",
+     "pregunta": "¿Con qué frecuencia se remueve el abono?",
+     "esperada": [
+      "manual_huerto.pdf",
+      2
+     ],
+     "obtenida": [
+      "bitacora_riego_2026.pdf",
+      3
+     ],
+     "rango": null,
+     "confianza": "nula",
+     "primero": 0.0575,
+     "margen": 0.0001
+    },
+    {
+     "id": "m12",
+     "split": "desarrollo",
+     "tipo": "sinónimo",
+     "pregunta": "¿Qué días toca regar las plantas?",
+     "esperada": [
+      "manual_huerto.pdf",
+      1
+     ],
+     "obtenida": [
+      "guia_plagas.pdf",
+      2
+     ],
+     "rango": null,
+     "confianza": "nula",
+     "primero": 0.1597,
+     "margen": 0.0479
+    },
+    {
+     "id": "m13",
+     "split": "desarrollo",
+     "tipo": "sinónimo",
+     "pregunta": "¿Quién administra los utensilios?",
+     "esperada": [
+      "manual_huerto.pdf",
+      3
+     ],
+     "obtenida": [
+      "reglamento_cooperativa.pdf",
+      1
+     ],
+     "rango": null,
+     "confianza": "nula",
+     "primero": 0.1327,
+     "margen": 0.0977
+    },
+    {
+     "id": "m14",
+     "split": "desarrollo",
+     "tipo": "error de dedo",
+     "pregunta": "¿Cada cuanto se boltea el compos?",
+     "esperada": [
+      "manual_huerto.pdf",
+      2
+     ],
+     "obtenida": [
+      "manual_huerto.pdf",
+      2
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.2147,
+     "margen": 0.1304
+    },
+    {
+     "id": "m15",
+     "split": "desarrollo",
+     "tipo": "error de dedo",
+     "pregunta": "¿Quien es responsavle del inbentario?",
+     "esperada": [
+      "manual_huerto.pdf",
+      3
+     ],
+     "obtenida": [
+      "manual_huerto.pdf",
+      3
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.181,
+     "margen": 0.0543
+    },
+    {
+     "id": "m16",
+     "split": "desarrollo",
+     "tipo": "inglés",
+     "pregunta": "How often is the compost turned?",
+     "esperada": [
+      "manual_huerto.pdf",
+      2
+     ],
+     "obtenida": [
+      "manual_huerto.pdf",
+      2
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.3813,
+     "margen": 0.3432
+    },
+    {
+     "id": "m17",
+     "split": "desarrollo",
+     "tipo": "inglés",
+     "pregunta": "Who is in charge of the inventory?",
+     "esperada": [
+      "manual_huerto.pdf",
+      3
+     ],
+     "obtenida": [
+      "manual_huerto.pdf",
+      3
+     ],
+     "rango": 1,
+     "confianza": "nula",
+     "primero": 0.1097,
+     "margen": 0.0615
+    },
+    {
+     "id": "d01",
+     "split": "desarrollo",
+     "tipo": "sin respuesta",
+     "pregunta": "¿Cuál es el horario de la tienda de semillas?",
+     "esperada": null,
+     "obtenida": [
+      "reglamento_cooperativa.pdf",
+      2
+     ],
+     "rango": null,
+     "confianza": "nula",
+     "primero": 0.1473,
+     "margen": 0.089
+    },
+    {
+     "id": "d02",
+     "split": "desarrollo",
+     "tipo": "sin respuesta",
+     "pregunta": "¿Quién fundó la cooperativa?",
+     "esperada": null,
+     "obtenida": [
+      "reglamento_cooperativa.pdf",
+      2
+     ],
+     "rango": null,
+     "confianza": "nula",
+     "primero": 0.1577,
+     "margen": 0.0715
+    },
+    {
+     "id": "d03",
+     "split": "desarrollo",
+     "tipo": "sin respuesta",
+     "pregunta": "¿Se permite fumar dentro del invernadero?",
+     "esperada": null,
+     "obtenida": [
+      "manual_huerto.pdf",
+      3
+     ],
+     "rango": null,
+     "confianza": "alta",
+     "primero": 0.2264,
+     "margen": 0.0521
+    },
+    {
+     "id": "d04",
+     "split": "desarrollo",
+     "tipo": "sin respuesta",
+     "pregunta": "What is the wifi password?",
+     "esperada": null,
+     "obtenida": [
+      "reglamento_cooperativa.pdf",
+      4
+     ],
+     "rango": null,
+     "confianza": "nula",
+     "primero": 0.0178,
+     "margen": 0.0012
+    },
+    {
+     "id": "r01",
+     "split": "desarrollo",
+     "tipo": "exacta",
+     "pregunta": "¿Cuánto cuesta la cuota mensual?",
+     "esperada": [
+      "reglamento_cooperativa.pdf",
+      1
+     ],
+     "obtenida": [
+      "reglamento_cooperativa.pdf",
+      1
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.2559,
+     "margen": 0.1734
+    },
+    {
+     "id": "r02",
+     "split": "prueba",
+     "tipo": "paráfrasis",
+     "pregunta": "¿Cuánto hay que pagar para inscribirse?",
+     "esperada": [
+      "reglamento_cooperativa.pdf",
+      1
+     ],
+     "obtenida": [
+      "reglamento_cooperativa.pdf",
+      1
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.1748,
+     "margen": 0.13
+    },
+    {
+     "id": "r03",
+     "split": "prueba",
+     "tipo": "paráfrasis",
+     "pregunta": "¿Qué pasa si dejo de pagar tres meses?",
+     "esperada": [
+      "reglamento_cooperativa.pdf",
+      1
+     ],
+     "obtenida": [
+      "reglamento_cooperativa.pdf",
+      1
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.2243,
+     "margen": 0.1187
+    },
+    {
+     "id": "r04",
+     "split": "desarrollo",
+     "tipo": "exacta",
+     "pregunta": "¿Cuántos bancales puede reservar cada socio?",
+     "esperada": [
+      "reglamento_cooperativa.pdf",
+      1
+     ],
+     "obtenida": [
+      "reglamento_cooperativa.pdf",
+      1
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.5298,
+     "margen": 0.4428
+    },
+    {
+     "id": "r05",
+     "split": "prueba",
+     "tipo": "paráfrasis",
+     "pregunta": "¿Cuándo abren las reservas de bancales?",
+     "esperada": [
+      "reglamento_cooperativa.pdf",
+      1
+     ],
+     "obtenida": [
+      "reglamento_cooperativa.pdf",
+      1
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.4611,
+     "margen": 0.3574
+    },
+    {
+     "id": "r06",
+     "split": "prueba",
+     "tipo": "paráfrasis",
+     "pregunta": "¿Puedo cambiar una herramienta que salió defectuosa?",
+     "esperada": [
+      "reglamento_cooperativa.pdf",
+      2
+     ],
+     "obtenida": [
+      "reglamento_cooperativa.pdf",
+      2
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.2408,
+     "margen": 0.1209
+    },
+    {
+     "id": "r07",
+     "split": "desarrollo",
+     "tipo": "sinónimo",
+     "pregunta": "¿Cuánto tardan en arreglar algo que se rompió?",
+     "esperada": [
+      "reglamento_cooperativa.pdf",
+      2
+     ],
+     "obtenida": [
+      "manual_huerto.pdf",
+      3
+     ],
+     "rango": 2,
+     "confianza": "nula",
+     "primero": 0.0634,
+     "margen": 0.0077
+    },
+    {
+     "id": "r08",
+     "split": "prueba",
+     "tipo": "exacta",
+     "pregunta": "¿Quién imparte la capacitación de seguridad?",
+     "esperada": [
+      "reglamento_cooperativa.pdf",
+      3
+     ],
+     "obtenida": [
+      "reglamento_cooperativa.pdf",
+      3
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.3372,
+     "margen": 0.2612
+    },
+    {
+     "id": "r09",
+     "split": "prueba",
+     "tipo": "paráfrasis",
+     "pregunta": "¿Por cuánto tiempo me prestan la motocultora?",
+     "esperada": [
+      "reglamento_cooperativa.pdf",
+      3
+     ],
+     "obtenida": [
+      "reglamento_cooperativa.pdf",
+      3
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.2366,
+     "margen": 0.2036
+    },
+    {
+     "id": "r10",
+     "split": "desarrollo",
+     "tipo": "flexión",
+     "pregunta": "¿Qué multa cobran si devuelvo la trituradora sucia?",
+     "esperada": [
+      "reglamento_cooperativa.pdf",
+      3
+     ],
+     "obtenida": [
+      "reglamento_cooperativa.pdf",
+      3
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.2829,
+     "margen": 0.2363
+    },
+    {
+     "id": "r11",
+     "split": "prueba",
+     "tipo": "paráfrasis",
+     "pregunta": "¿Cuándo es la asamblea?",
+     "esperada": [
+      "reglamento_cooperativa.pdf",
+      4
+     ],
+     "obtenida": [
+      "reglamento_cooperativa.pdf",
+      4
+     ],
+     "rango": 1,
+     "confianza": "nula",
+     "primero": 0.139,
+     "margen": 0.0274
+    },
+    {
+     "id": "r12",
+     "split": "prueba",
+     "tipo": "sinónimo",
+     "pregunta": "¿Cuánta gente tiene que ir para que cuente una votación?",
+     "esperada": [
+      "reglamento_cooperativa.pdf",
+      4
+     ],
+     "obtenida": [
+      "reglamento_cooperativa.pdf",
+      4
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.1876,
+     "margen": 0.1143
+    },
+    {
+     "id": "r13",
+     "split": "desarrollo",
+     "tipo": "error de dedo",
+     "pregunta": "¿Se pueden usar pestisidas en el huerto?",
+     "esperada": [
+      "reglamento_cooperativa.pdf",
+      5
+     ],
+     "obtenida": [
+      "reglamento_cooperativa.pdf",
+      5
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.2094,
+     "margen": 0.0819
+    },
+    {
+     "id": "r14",
+     "split": "prueba",
+     "tipo": "inglés",
+     "pregunta": "Can I bring my dog?",
+     "esperada": [
+      "reglamento_cooperativa.pdf",
+      5
+     ],
+     "obtenida": [
+      "guia_plagas.pdf",
+      3
+     ],
+     "rango": null,
+     "confianza": "nula",
+     "primero": 0.046,
+     "margen": 0.0206
+    },
+    {
+     "id": "p01",
+     "split": "desarrollo",
+     "tipo": "exacta",
+     "pregunta": "¿Cómo se reconoce el pulgón?",
+     "esperada": [
+      "guia_plagas.pdf",
+      1
+     ],
+     "obtenida": [
+      "guia_plagas.pdf",
+      1
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.2893,
+     "margen": 0.2156
+    },
+    {
+     "id": "p02",
+     "split": "prueba",
+     "tipo": "paráfrasis",
+     "pregunta": "¿Con qué se controla el pulgón?",
+     "esperada": [
+      "guia_plagas.pdf",
+      1
+     ],
+     "obtenida": [
+      "guia_plagas.pdf",
+      1
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.3409,
+     "margen": 0.3158
+    },
+    {
+     "id": "p03",
+     "split": "prueba",
+     "tipo": "sinónimo",
+     "pregunta": "¿Qué insecto ayuda contra los áfidos?",
+     "esperada": [
+      "guia_plagas.pdf",
+      1
+     ],
+     "obtenida": [
+      "guia_plagas.pdf",
+      1
+     ],
+     "rango": 1,
+     "confianza": "nula",
+     "primero": 0.0923,
+     "margen": 0.0348
+    },
+    {
+     "id": "p04",
+     "split": "desarrollo",
+     "tipo": "exacta",
+     "pregunta": "¿Cuándo aparece la mosca blanca?",
+     "esperada": [
+      "guia_plagas.pdf",
+      2
+     ],
+     "obtenida": [
+      "guia_plagas.pdf",
+      2
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.4619,
+     "margen": 0.3876
+    },
+    {
+     "id": "p05",
+     "split": "prueba",
+     "tipo": "paráfrasis",
+     "pregunta": "¿Cada cuánto se cambian las trampas amarillas?",
+     "esperada": [
+      "guia_plagas.pdf",
+      2
+     ],
+     "obtenida": [
+      "guia_plagas.pdf",
+      2
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.3606,
+     "margen": 0.3187
+    },
+    {
+     "id": "p06",
+     "split": "prueba",
+     "tipo": "numérica",
+     "pregunta": "¿Cuántas moscas por trampa hacen que se avise al técnico?",
+     "esperada": [
+      "guia_plagas.pdf",
+      2
+     ],
+     "obtenida": [
+      "guia_plagas.pdf",
+      2
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.3439,
+     "margen": 0.222
+    },
+    {
+     "id": "p07",
+     "split": "desarrollo",
+     "tipo": "paráfrasis",
+     "pregunta": "¿Qué se hace contra las babosas?",
+     "esperada": [
+      "guia_plagas.pdf",
+      3
+     ],
+     "obtenida": [
+      "guia_plagas.pdf",
+      3
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.2547,
+     "margen": 0.1965
+    },
+    {
+     "id": "p08",
+     "split": "prueba",
+     "tipo": "paráfrasis",
+     "pregunta": "¿Por qué no se usa metaldehído?",
+     "esperada": [
+      "guia_plagas.pdf",
+      3
+     ],
+     "obtenida": [
+      "guia_plagas.pdf",
+      3
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.2293,
+     "margen": 0.1601
+    },
+    {
+     "id": "p09",
+     "split": "prueba",
+     "tipo": "sinónimo",
+     "pregunta": "¿Qué es ese polvo blanco en las hojas de las calabazas?",
+     "esperada": [
+      "guia_plagas.pdf",
+      4
+     ],
+     "obtenida": [
+      "guia_plagas.pdf",
+      4
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.3503,
+     "margen": 0.2581
+    },
+    {
+     "id": "p10",
+     "split": "desarrollo",
+     "tipo": "flexión",
+     "pregunta": "¿Cómo trato el oídio?",
+     "esperada": [
+      "guia_plagas.pdf",
+      4
+     ],
+     "obtenida": [
+      "guia_plagas.pdf",
+      4
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.2459,
+     "margen": 0.1607
+    },
+    {
+     "id": "p11",
+     "split": "prueba",
+     "tipo": "error de dedo",
+     "pregunta": "¿Qué dias se revizan las plagas?",
+     "esperada": [
+      "guia_plagas.pdf",
+      4
+     ],
+     "obtenida": [
+      "guia_plagas.pdf",
+      4
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.2547,
+     "margen": 0.188
+    },
+    {
+     "id": "b01",
+     "split": "desarrollo",
+     "tipo": "exacta",
+     "pregunta": "¿Cuándo se calibró el sensor de humedad del bancal 4?",
+     "esperada": [
+      "bitacora_riego_2026.pdf",
+      1
+     ],
+     "obtenida": [
+      "bitacora_riego_2026.pdf",
+      1
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.4609,
+     "margen": 0.3782
+    },
+    {
+     "id": "b02",
+     "split": "prueba",
+     "tipo": "numérica",
+     "pregunta": "¿A qué porcentaje de humedad se activa el riego automático?",
+     "esperada": [
+      "bitacora_riego_2026.pdf",
+      1
+     ],
+     "obtenida": [
+      "bitacora_riego_2026.pdf",
+      1
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.3786,
+     "margen": 0.2024
+    },
+    {
+     "id": "b03",
+     "split": "prueba",
+     "tipo": "paráfrasis",
+     "pregunta": "¿Cómo se cierra la válvula principal?",
+     "esperada": [
+      "bitacora_riego_2026.pdf",
+      1
+     ],
+     "obtenida": [
+      "bitacora_riego_2026.pdf",
+      1
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.2721,
+     "margen": 0.1876
+    },
+    {
+     "id": "b04",
+     "split": "desarrollo",
+     "tipo": "numérica",
+     "pregunta": "¿Cuántos litros se consumieron en abril?",
+     "esperada": [
+      "bitacora_riego_2026.pdf",
+      2
+     ],
+     "obtenida": [
+      "bitacora_riego_2026.pdf",
+      2
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.3616,
+     "margen": 0.2339
+    },
+    {
+     "id": "b05",
+     "split": "prueba",
+     "tipo": "paráfrasis",
+     "pregunta": "¿Qué mes se gastó más agua?",
+     "esperada": [
+      "bitacora_riego_2026.pdf",
+      2
+     ],
+     "obtenida": [
+      "reglamento_cooperativa.pdf",
+      4
+     ],
+     "rango": 2,
+     "confianza": "nula",
+     "primero": 0.1293,
+     "margen": 0.0243
+    },
+    {
+     "id": "b06",
+     "split": "prueba",
+     "tipo": "numérica",
+     "pregunta": "¿Cuánta agua cabe en la cisterna sur?",
+     "esperada": [
+      "bitacora_riego_2026.pdf",
+      2
+     ],
+     "obtenida": [
+      "bitacora_riego_2026.pdf",
+      2
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.2516,
+     "margen": 0.1182
+    },
+    {
+     "id": "b07",
+     "split": "desarrollo",
+     "tipo": "exacta",
+     "pregunta": "¿Dónde hubo una fuga en mayo?",
+     "esperada": [
+      "bitacora_riego_2026.pdf",
+      3
+     ],
+     "obtenida": [
+      "bitacora_riego_2026.pdf",
+      3
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.2162,
+     "margen": 0.1079
+    },
+    {
+     "id": "b08",
+     "split": "prueba",
+     "tipo": "flexión",
+     "pregunta": "¿Qué falló el 18 de junio?",
+     "esperada": [
+      "bitacora_riego_2026.pdf",
+      3
+     ],
+     "obtenida": [
+      "bitacora_riego_2026.pdf",
+      3
+     ],
+     "rango": 1,
+     "confianza": "alta",
+     "primero": 0.2016,
+     "margen": 0.1191
+    },
+    {
+     "id": "b09",
+     "split": "prueba",
+     "tipo": "paráfrasis",
+     "pregunta": "¿A quién le aviso si hay un problema con el riego?",
+     "esperada": [
+      "bitacora_riego_2026.pdf",
+      3
+     ],
+     "obtenida": [
+      "manual_huerto.pdf",
+      1
+     ],
+     "rango": 2,
+     "confianza": "alta",
+     "primero": 0.2323,
+     "margen": 0.1033
+    },
+    {
+     "id": "b10",
+     "split": "desarrollo",
+     "tipo": "inglés",
+     "pregunta": "How much water does the north cistern hold?",
+     "esperada": [
+      "bitacora_riego_2026.pdf",
+      2
+     ],
+     "obtenida": [
+      "bitacora_riego_2026.pdf",
+      2
+     ],
+     "rango": 1,
+     "confianza": "nula",
+     "primero": 0.1026,
+     "margen": 0.0191
+    },
+    {
+     "id": "t01",
+     "split": "desarrollo",
+     "tipo": "sin respuesta",
+     "pregunta": "¿Cuánto cuesta reparar la motocultora?",
+     "esperada": null,
+     "obtenida": [
+      "reglamento_cooperativa.pdf",
+      3
+     ],
+     "rango": null,
+     "confianza": "nula",
+     "primero": 0.167,
+     "margen": 0.1203
+    },
+    {
+     "id": "t02",
+     "split": "prueba",
+     "tipo": "sin respuesta",
+     "pregunta": "¿Qué fertilizante se usa para los tomates?",
+     "esperada": null,
+     "obtenida": [
+      "manual_huerto.pdf",
+      1
+     ],
+     "rango": null,
+     "confianza": "nula",
+     "primero": 0.0662,
+     "margen": 0.0139
+    },
+    {
+     "id": "t03",
+     "split": "prueba",
+     "tipo": "sin respuesta",
+     "pregunta": "¿Quién es el presidente de la cooperativa?",
+     "esperada": null,
+     "obtenida": [
+      "reglamento_cooperativa.pdf",
+      2
+     ],
+     "rango": null,
+     "confianza": "alta",
+     "primero": 0.1737,
+     "margen": 0.0516
+    },
+    {
+     "id": "t04",
+     "split": "desarrollo",
+     "tipo": "sin respuesta",
+     "pregunta": "¿A qué hora cierra el huerto los domingos?",
+     "esperada": null,
+     "obtenida": [
+      "manual_huerto.pdf",
+      1
+     ],
+     "rango": null,
+     "confianza": "nula",
+     "primero": 0.1256,
+     "margen": 0.0036
+    },
+    {
+     "id": "t05",
+     "split": "prueba",
+     "tipo": "sin respuesta",
+     "pregunta": "¿Cuántos voluntarios hay en el turno de la tarde?",
+     "esperada": null,
+     "obtenida": [
+      "manual_huerto.pdf",
+      3
+     ],
+     "rango": null,
+     "confianza": "nula",
+     "primero": 0.0785,
+     "margen": 0.0277
+    },
+    {
+     "id": "t06",
+     "split": "prueba",
+     "tipo": "sin respuesta",
+     "pregunta": "¿Se puede vender la cosecha en la tienda?",
+     "esperada": null,
+     "obtenida": [
+      "reglamento_cooperativa.pdf",
+      2
+     ],
+     "rango": null,
+     "confianza": "nula",
+     "primero": 0.144,
+     "margen": 0.0269
+    },
+    {
+     "id": "t07",
+     "split": "desarrollo",
+     "tipo": "sin respuesta",
+     "pregunta": "How many members does the cooperative have?",
+     "esperada": null,
+     "obtenida": [
+      "reglamento_cooperativa.pdf",
+      2
+     ],
+     "rango": null,
+     "confianza": "nula",
+     "primero": 0.0854,
+     "margen": 0.0515
+    },
+    {
+     "id": "t08",
+     "split": "prueba",
+     "tipo": "sin respuesta",
+     "pregunta": "¿Cuál fue el consumo de agua en diciembre?",
+     "esperada": null,
+     "obtenida": [
+      "bitacora_riego_2026.pdf",
+      2
+     ],
+     "rango": null,
+     "confianza": "alta",
+     "primero": 0.3084,
+     "margen": 0.2259
+    }
+   ]
+  }
+ }
+}

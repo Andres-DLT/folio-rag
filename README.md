@@ -1,52 +1,149 @@
-# Folio · Chat con tus PDF
+# Folio
 
-Aplicación personal en Python y Streamlit para hacer preguntas sobre uno o varios documentos y rastrear la respuesta hasta el pasaje original. Incluye un manual ficticio de tres páginas para probar la recuperación.
+[![CI](https://github.com/Andres-DLT/folio-rag/actions/workflows/ci.yml/badge.svg)](https://github.com/Andres-DLT/folio-rag/actions/workflows/ci.yml)
+[![Hit@1 en prueba](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FAndres-DLT%2Ffolio-rag%2Fmain%2Fevaluacion%2Fresultados.json&query=%24.insignia.hit1_prueba&label=Hit%401%20en%20prueba&color=2F6B57)](evaluacion/resultados.json)
+![Python 3.12](https://img.shields.io/badge/python-3.12-2F6B57)
+[![Licencia MIT](https://img.shields.io/badge/licencia-MIT-2F6B57)](LICENSE)
 
-**Demo:** https://folio-rag-andres-dlt.streamlit.app/
+Pregunta a tus PDF y comprueba cada respuesta en la página de donde sale.
 
-## Ejecutar
+**Demo:** https://folio-rag-andres-dlt.streamlit.app/ · [English](README.en.md)
 
-Con Python 3.12, desde la carpeta del proyecto:
+![Recorrido por Folio: abre los PDF de ejemplo, responde con la cita y su página, muestra la página original resaltada, se abstiene ante una pregunta sin respuesta y abre la página Calidad](docs/demo.gif)
+
+Folio es una aplicación de RAG (generación aumentada por recuperación) en Python y Streamlit. Funciona en dos modos:
+
+- **Demo**, sin claves ni costo: búsqueda TF-IDF en memoria. La respuesta es la cita textual del mejor pasaje, con su página.
+- **Nube**, con OpenAI y Supabase: búsqueda híbrida en pgvector, reordenado con el modelo y una respuesta redactada con citas que la aplicación verifica en el pasaje.
+
+## Qué hace
+
+- **Cita con página y sección** en cada respuesta, con las palabras de la pregunta resaltadas.
+- **Página original** del PDF, recortada alrededor del pasaje y con la cita subrayada.
+- **Se abstiene** cuando no encuentra un pasaje que responda, en lugar de presentar el más parecido como respuesta.
+- **Respuesta de una frase** en el modo demo, solo cuando una oración destaca con claridad.
+- **Avisos de extracción**: páginas sin texto, texto dudoso o PDF que requieren OCR o contraseña.
+- **Exporta la conversación** en Markdown, con las citas y sus páginas.
+- **Traza por consulta**: tiempo de cada etapa y, en el modo nube, tokens y costo estimado.
+- **Página Calidad** con la evaluación completa, pregunta por pregunta.
+
+## Resultados
+
+64 preguntas sobre cuatro PDF de ejemplo, en una división fija: 37 de desarrollo, para ajustar, y 27 de prueba, que no se usan para ajustar nada. Incluye paráfrasis, sinónimos, conjugaciones, errores de dedo, preguntas en inglés y 12 preguntas que los documentos no responden. Resultados en prueba, con k = 5:
+
+| Motor | Hit@1 | Hit@3 | MRR | Errores con confianza | Abstención correcta |
+|---|---|---|---|---|---|
+| **Fragmentos de palabra** (predeterminado) | **86 %** (19/22) | 95 % | 0,91 | **7 %** (2/27) | 60 % (3/5) |
+| Palabras exactas | 77 % (17/22) | 86 % | 0,83 | 7 % (2/27) | 80 % (4/5) |
+| Mezcla de ambos | 86 % (19/22) | 95 % | 0,91 | 11 % (3/27) | 60 % (3/5) |
+
+Hit@1 es la proporción de preguntas con respuesta cuya página correcta sale primero; su intervalo de confianza de Wilson al 95 % va de 67 % a 95 %. Un error con confianza es una cita equivocada presentada como respuesta: es el peor resultado posible. La integración continua falla si Hit@1 en prueba baja de 70 %, si los errores con confianza superan 15 % o si `evaluacion/resultados.json` deja de coincidir con el código.
+
+## Arquitectura
+
+```mermaid
+flowchart TB
+    pdf[/PDF/] --> ingesta["Ingesta por página<br/>sin encabezados ni pies<br/>repetidos, con secciones"]
+    ingesta --> tfidf
+    ingesta --> emb
+    subgraph demo["Modo demo, sin claves"]
+        direction TB
+        tfidf["TF-IDF de n-gramas<br/>de caracteres"] --> reglas["Confianza: umbral y<br/>margen contra<br/>otra página"]
+    end
+    subgraph nube["Modo nube, OpenAI + Supabase"]
+        direction TB
+        emb["Embeddings con<br/>documento y sección<br/>como contexto"] --> sb[("Supabase: pgvector<br/>y texto completo<br/>en español")]
+        sb --> busqueda["Búsqueda híbrida con RRF<br/>y reordenado con el modelo"]
+        busqueda --> resp["Respuesta con citas<br/>exactas, verificadas<br/>en el pasaje"]
+    end
+    reglas --> ui["Interfaz Streamlit: cita,<br/>página original, pasajes,<br/>traza y exportación"]
+    resp --> ui
+```
+
+| Módulo | Responsabilidad |
+|---|---|
+| `folio/ingesta.py` | Lee el PDF con pypdf, quita encabezados y pies repetidos, detecta secciones y fragmenta sin cruzar páginas (1.000 caracteres, solape de 160). |
+| `folio/busqueda.py` | Índice TF-IDF local con tres motores y reglas de confianza. |
+| `folio/nube.py` | Embeddings, búsqueda híbrida, reordenado, respuesta estructurada y verificación de citas. |
+| `folio/pagina.py` | Renderiza la página con pdfplumber y pypdfium2 y resalta el pasaje. |
+| `folio/evaluacion.py`, `folio/juez.py` | Evaluación local reproducible y juez LLM del modo nube. |
+| `paginas/` | Las páginas **Preguntar** y **Calidad**. |
+
+## Decisiones y lo que aprendí
+
+- **N-gramas de caracteres en lugar de palabras.** Con palabras exactas, «voltear la composta» no encuentra «el compost se voltea». En las 17 preguntas del manual, Hit@1 subió de 53 % (9) a 88 % (15); en la división de prueba, de 77 % a 86 %.
+- **Umbrales que no se transfieren.** Los primeros umbrales se ajustaron con el manual de tres páginas. Al pasar a cuatro documentos callaban 9 respuestas correctas. Desde entonces la división de desarrollo incluye preguntas de los cuatro PDF, los umbrales se ajustan solo ahí y una prueba de CI comprueba que el código use exactamente los que produce el ajuste.
+- **Confianza por margen contra otra página.** Dos fragmentos casi iguales de la misma página no son ambigüedad; dos páginas distintas con puntajes parecidos sí. La respuesta se marca como dudosa en ese caso.
+- **Una frase solo cuando destaca.** La primera versión de la respuesta de una frase eligió una oración equivocada en 18 % de los casos. Ahora aparece solo si la mejor oración supera a la segunda por un margen relativo, calibrado para 95 % de precisión en desarrollo. En prueba se mostró 7 veces, las 7 correctas, en 47 % de los casos posibles.
+- **Búsqueda híbrida en el modo nube.** Los embeddings suelen fallar con números, nombres y términos exactos; la búsqueda de texto completo en español los encuentra. Ambas listas se combinan con fusión de rangos recíprocos (RRF) dentro de Postgres.
+- **Citas que se verifican.** El modelo debe copiar la frase exacta que sostiene la respuesta. La aplicación la busca en el pasaje sin distinguir acentos ni puntuación y marca la que no aparece.
+- **Pasajes como datos.** Los pasajes viajan como JSON y las instrucciones del sistema piden ignorar cualquier orden dentro de ellos. Un PDF de prueba contiene una instrucción maliciosa, un `<script>` y signos de pesos: la interfaz los muestra como texto, sin ejecutar ni interpretar nada.
+- **Licencias compatibles.** La página original se dibuja con pdfplumber y pypdfium2 en lugar de PyMuPDF, cuya licencia AGPL no es compatible con publicar el proyecto bajo MIT.
+- **Accesibilidad medida.** Los textos secundarios de Streamlit usan 60 % de opacidad y no alcanzaban el contraste AA. Hoy los estados principales de la interfaz pasan axe-core con WCAG 2.2 AA, en escritorio y en móvil, dentro de CI.
+
+## Ejecutar en local
+
+Con Python 3.12:
 
 ```bash
 python -m venv .venv
-source .venv/bin/activate
+source .venv/bin/activate        # Windows PowerShell: .venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 streamlit run app.py
 ```
 
-En Windows PowerShell, activa el entorno con `.venv\Scripts\Activate.ps1`. Abre la dirección local que imprime Streamlit. Pulsa **Probar con el manual de ejemplo** y elige la pregunta «¿Cada cuánto se voltea el compost?». Folio muestra el pasaje de la página 2, que indica que se voltea cada 14 días. Para consultar tus documentos, adjúntalos con el botón **+** de la caja de preguntas: se indexan al enviarlos, con o sin pregunta. En la biblioteca eliges cuáles incluir en **Buscar en**.
+Pulsa **Abrir los 4 PDF de ejemplo** y elige una de las preguntas sugeridas. Para usar tus documentos, adjúntalos con el botón **+** de la caja de preguntas (hasta 15 MB y 300 páginas por archivo).
 
-## Activar el RAG con OpenAI y Supabase
+## Modo nube con OpenAI y Supabase
 
-1. Crea un proyecto de Supabase y ejecuta `supabase.sql` en su SQL Editor. El script usa pgvector en el esquema `extensions`.
-2. Copia `.env.example` a `.env`. Define `OPENAI_API_KEY`, `SUPABASE_URL` y `SUPABASE_SERVICE_ROLE_KEY` (clave secreta de servidor o service_role).
-3. Reinicia Streamlit. La cabecera mostrará la etiqueta **OpenAI + Supabase**. Adjunta tus PDF.
+1. Crea un proyecto de Supabase y ejecuta `supabase.sql` en el SQL Editor. El script es idempotente: vuelve a ejecutarlo para actualizar un esquema anterior.
+2. Copia `.env.example` a `.env` y define `OPENAI_API_KEY`, `SUPABASE_URL` y `SUPABASE_SERVICE_ROLE_KEY` (la clave secreta de servidor). En Streamlit Community Cloud, ponlas como claves de primer nivel en **Secrets**.
+3. Reinicia la aplicación. La cabecera mostrará **OpenAI + Supabase**.
 
-La aplicación envía los fragmentos a OpenAI para calcular embeddings y guarda su texto, metadatos y vectores en Supabase. Al preguntar, envía los pasajes recuperados a OpenAI para redactar la respuesta. Las claves permanecen en el servidor. La biblioteca activa y el historial duran la sesión. Al volver a subir un PDF idéntico, el índice persistente se reutiliza. El esquema está pensado para una biblioteca personal.
+Las claves solo se usan en el servidor. Las funciones de la base fijan `search_path` vacío y solo `service_role` puede llamarlas.
 
-## Cómo funciona
+| Variable | Predeterminado | Para qué sirve |
+|---|---|---|
+| `FOLIO_MODELO_CHAT` | `gpt-6-luna` | Modelo que reformula, reordena y responde. |
+| `FOLIO_MODELO_EMBEDDINGS` | `text-embedding-3-small` | Debe producir vectores de 1.536 dimensiones. |
+| `FOLIO_ESFUERZO` | vacío | `reasoning_effort` que se envía al modelo, si lo admite. |
+| `FOLIO_TEMPERATURA` | vacío | Temperatura; vacía, no se envía. |
+| `FOLIO_REORDENAR` | `1` | `0` desactiva el reordenado con el modelo. |
+| `FOLIO_CANDIDATOS` | `20` | Candidatos de la búsqueda híbrida antes de reordenar. |
+| `FOLIO_PRECIO_ENTRADA`, `FOLIO_PRECIO_SALIDA` | `0.10`, `0.50` | USD por millón de tokens, para estimar el costo de cada consulta. |
+| `FOLIO_MODELO_JUEZ` | el modelo de chat | Modelo que califica las respuestas en la evaluación del modo nube. |
 
-| Etapa | Decisión técnica |
-|---|---|
-| Extracción | pypdf extrae texto página por página. Cada fragmento conserva el nombre, número de página, posición ordinal y SHA-256 del archivo. Los PDF escaneados necesitan OCR previo. |
-| Fragmentación | RecursiveCharacterTextSplitter de LangChain intenta conservar párrafos y frases separadas por saltos de línea antes de cortar por espacios. Usa hasta 1.000 caracteres y un solapamiento objetivo de 160 dentro de cada página. El solapamiento ayuda a recuperar contexto en los bordes. Mantener páginas separadas hace precisa la cita, aunque una idea que atraviese dos páginas puede requerir dos pasajes. |
-| Embeddings | OpenAIEmbeddings usa text-embedding-3-small con 1.536 dimensiones tanto al indexar como al consultar. Representar ambas entradas en el mismo espacio permite encontrar textos relacionados aunque empleen vocabulario distinto. |
-| Recuperación | pgvector filtra por los PDF seleccionados, calcula la distancia coseno exacta y devuelve los primeros k pasajes. La interfaz muestra 1 − distancia. Esa puntuación mide cercanía vectorial y carece de calibración como probabilidad de respuesta correcta. Un k mayor aporta contexto y aumenta el coste de generación. |
-| Conversación | Para preguntas de seguimiento, LangChain usa hasta tres intercambios de la misma selección documental para formular una consulta autónoma. GPT-4o-mini recibe la consulta y los pasajes numerados. La aplicación valida que los identificadores de la respuesta existan y muestra la página de cada fuente. |
-| Inspección | Cada respuesta muestra el pasaje citado con su número de página y resalta las palabras que comparte con la consulta. Abre **Ver pasajes recuperados** para comparar la consulta utilizada, los pasajes completos, sus páginas y su similitud con las fuentes que el modelo eligió citar. |
-| Interfaz | El tema está en `.streamlit/config.toml`. La fuente Literata se sirve desde `static/` con licencia SIL Open Font License (`static/OFL-Literata.txt`), sin peticiones a servicios externos. |
+El modelo es configurable porque OpenAI retira `gpt-4o-mini`, el modelo de la primera versión, el 14 de enero de 2027. Si cambias de modelo de embeddings, borra el índice con `select public.folio_purgar(0);` para que los documentos se vuelvan a indexar.
 
-## Demostración y evaluación sin credenciales
+Para borrar automáticamente lo que lleve más de 30 días, activa la extensión pg_cron y programa:
 
-El modo local procesa los documentos en memoria. Usa TF-IDF con normalización de acentos y similitud coseno para recuperar por coincidencia léxica. Devuelve el mejor pasaje como cita textual. En este modo conviene formular preguntas autónomas con vocabulario del documento.
-
-```bash
-python evaluar.py
+```sql
+select cron.schedule('folio-purgar', '0 4 * * *', $$select public.folio_purgar(30)$$);
 ```
 
-La evaluación comprueba si la página correcta aparece en primera posición para tres preguntas del manual de ejemplo (Hit@1 por página). Mide la recuperación local sobre ese conjunto pequeño. Para evaluar búsquedas semánticas con tus documentos, prueba una paráfrasis sin términos compartidos, abre los pasajes y contrasta la primera página recuperada con la página esperada.
+## Pruebas y evaluación
 
-## Despliegue público gratuito
+```bash
+python -m pip install -r requirements-dev.txt
+ruff check . && mypy && pytest           # lint, tipos y 67 pruebas, incluida la interfaz con AppTest
+python -m folio.evaluacion               # tabla de resultados por motor y división
+python -m folio.evaluacion --verificar   # lo que corre CI
+```
 
-En Streamlit Community Cloud, conecta el repositorio público de GitHub, selecciona la rama `main`, el archivo `app.py` y Python 3.12. Deja los secretos vacíos para publicar el modo TF-IDF sin consumo de API. Tras desplegar, comprueba el acceso desde una ventana privada y prueba el PDF de ejemplo. El servicio gratuito puede suspender la aplicación por inactividad y reactivarla en una visita posterior.
+Las pruebas de navegador y del esquema SQL usan Node 22:
+
+```bash
+python -m playwright install chromium
+(cd tests && npm ci && npm run test:sql)  # el esquema de Supabase contra PGlite con pgvector
+pytest -m e2e                             # Chromium en escritorio y móvil, con auditoría axe-core
+```
+
+Si cambias el motor o las preguntas, `python -m folio.evaluacion --ajustar` muestra los umbrales que produce el conjunto de desarrollo y `--guardar` actualiza `evaluacion/resultados.json`. La insignia de Hit@1 lee ese archivo.
+
+El flujo de GitHub Actions **CI** corre en cada push a `main` y en cada pull request: lint, tipos, pruebas, evaluación, esquema SQL y navegador. El flujo **Juez LLM** se lanza a mano con los secretos del modo nube: responde las 64 preguntas y 3 casos de inyección de instrucciones, y un modelo juez califica exactitud y fidelidad. Para medir al juez, etiqueta `evaluacion/etiquetas_humanas.csv` y ejecuta `python -m folio.juez --acuerdo`, que calcula el acuerdo y la kappa de Cohen.
+
+Los PDF de ejemplo son ficticios y se generan con `python ejemplos/generar_ejemplos.py`.
+
+## Licencia
+
+MIT © Andres De La Torre F. La fuente Literata se distribuye bajo la SIL Open Font License (`static/OFL-Literata.txt`).

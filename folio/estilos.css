@@ -1,0 +1,74 @@
+:root{--tinta:#1E3129;--tenue:#56645D;--verde:#2F6B57;--regla:#D3DACF;--resaltador:#F3E37C;--burbuja:#E3EAE1;
+  --alerta:#8A5A00}
+
+/* Marca y encabezado */
+.folio-marca{font-family:Literata,Georgia,serif;font-weight:450;font-size:3.5rem;line-height:1;
+  letter-spacing:-.025em;color:var(--tinta);margin:0;padding:0}
+.folio-marca.compacta{font-size:1.75rem;letter-spacing:-.015em}
+.folio-lema{font-family:Literata,Georgia,serif;font-size:1.375rem;line-height:1.4;color:var(--tenue);
+  max-width:34ch;margin:.75rem 0 0}
+@media (max-width:640px){.folio-marca{font-size:2.75rem}.folio-lema{font-size:1.2rem}}
+
+/* Texto secundario con contraste AA sobre el papel y la barra lateral */
+[data-testid="stCaptionContainer"]{opacity:1}
+[data-testid="stCaptionContainer"],[data-testid="stCaptionContainer"] p{color:var(--tenue)}
+
+/* Sugerencias como fichas */
+.st-key-sugerencias button{border-radius:999px;background:transparent}
+
+/* Mensajes: la pregunta en burbuja a la derecha; la respuesta sin caja */
+[data-testid="stChatMessageAvatarUser"],[data-testid="stChatMessageAvatarAssistant"]{display:none}
+[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]){background:var(--burbuja);
+  width:fit-content;max-width:min(85%,34rem);margin-left:auto;padding:.55rem 1rem;
+  border-radius:1.1rem 1.1rem .3rem 1.1rem}
+[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarAssistant"]){background:transparent;
+  padding:.25rem 0}
+[data-testid="stChatInput"]>div{background:#FFFFFF}
+
+/* Respuesta corta del modo demo */
+.respuesta{font-family:Literata,Georgia,serif;font-size:1.25rem;line-height:1.45;color:var(--tinta);
+  margin:0 0 .9rem;max-width:40ch}
+@media (max-width:640px){.respuesta{font-size:1.125rem}}
+
+/* Cita con el número de página al margen */
+.cita{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:1.25rem;margin:0}
+.cita-texto{margin:0;border-left:3px solid var(--regla);padding:.1rem 0 .1rem 1rem;color:var(--tinta);
+  font-family:Literata,Georgia,serif;font-size:1.0625rem;line-height:1.7;white-space:pre-line;
+  overflow-wrap:anywhere}
+.cita-folio{text-align:right;color:var(--verde);line-height:1;padding-top:.15rem}
+.cita-folio small{display:block;font-size:.8125rem;color:var(--tenue);margin-bottom:.1rem}
+.cita-num{font-family:Literata,Georgia,serif;font-weight:400;font-size:2.75rem;letter-spacing:-.02em}
+.cita-fuente{grid-column:1/-1;margin:.6rem 0 0 calc(1rem + 3px);font-size:.875rem;color:var(--tenue)}
+.oracion{text-decoration:underline;text-decoration-color:var(--verde);text-decoration-thickness:2px;
+  text-underline-offset:.22em}
+mark{background:linear-gradient(transparent 18%,var(--resaltador) 18%,var(--resaltador) 90%,transparent 90%);
+  color:inherit;padding:0 .08em;border-radius:.15em}
+.sello{display:inline-block;margin-left:.5rem;font-size:.8125rem;line-height:1.5;border-radius:999px;
+  padding:0 .55rem;border:1px solid currentColor}
+.sello-ok{color:var(--verde)}
+.sello-alerta{color:var(--alerta)}
+@media (max-width:640px){.cita{column-gap:.75rem}.cita-texto{font-size:1rem;line-height:1.65;padding-left:.8rem}
+  .cita-num{font-size:2.25rem}.cita-fuente{margin-left:calc(.8rem + 3px)}.sello{margin:.35rem 0 0}}
+
+/* Pasajes recuperados */
+ol.pasajes{list-style:none;margin:0!important;padding:0!important}
+li.pasaje{margin:0!important;padding:.85rem 0;border-top:1px solid var(--regla)}
+li.pasaje:first-child{border-top:0;padding-top:.25rem}
+.pasaje-cab{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem .75rem;font-size:.875rem;color:var(--tenue)}
+.pasaje-n{font-family:Literata,Georgia,serif;font-size:1.125rem;color:var(--verde)}
+.pasaje-doc{color:var(--tinta)}
+.pasaje-citado{font-size:.75rem;line-height:1.5;color:var(--verde);border:1px solid currentColor;
+  border-radius:999px;padding:0 .5rem}
+.pasaje-sim{margin-left:auto;display:inline-flex;align-items:center;gap:.45rem;font-variant-numeric:tabular-nums}
+.barra{display:inline-block;width:4rem;height:.3rem;border-radius:999px;background:var(--regla);overflow:hidden}
+.barra span{display:block;height:100%;background:var(--verde)}
+.pasaje-texto{margin-top:.4rem;font-family:Literata,Georgia,serif;font-size:.9375rem;line-height:1.6;
+  white-space:pre-line;overflow-wrap:anywhere}
+
+/* Página de calidad */
+.calidad-lema{font-family:Literata,Georgia,serif;font-size:1.25rem;line-height:1.45;color:var(--tenue);
+  max-width:44ch;margin:.5rem 0 0}
+
+/* WCAG 2.5.8: el campo de búsqueda del selector múltiple no baja de 24 px aunque haya etiquetas largas. */
+[data-testid="stMultiSelect"] input{min-width:24px}
+[data-testid="stMultiSelectTagsContainer"]>span>span{max-width:calc(100% - 36px)}
