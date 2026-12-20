@@ -16,6 +16,10 @@ Folio es una aplicación de RAG (generación aumentada por recuperación) en Pyt
 - **Demo**, sin claves ni costo: búsqueda TF-IDF en memoria. La respuesta es la cita textual del mejor pasaje, con su página.
 - **Nube**, con OpenAI y Supabase: búsqueda híbrida en pgvector, reordenado con el modelo y una respuesta redactada con citas que la aplicación verifica en el pasaje.
 
+## Prueba guiada
+
+Pulsa **Abrir PDF de ejemplo** y pregunta **¿Cada cuánto se voltea el compost?** En el modo local TF-IDF busca **cada 14 días** y abre la cita de la **página 2**. Comprueba tanto el intervalo como la acción a la que se refiere. [Hit@1](evaluacion/resultados.json) mide si la primera recuperación acierta en el conjunto evaluado. La fidelidad de la respuesta requiere otra comprobación.
+
 ## Qué hace
 
 - **Cita con página y sección** en cada respuesta, con las palabras de la pregunta resaltadas.
