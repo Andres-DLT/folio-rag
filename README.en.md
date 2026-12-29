@@ -1,5 +1,7 @@
 # Folio
 
+[Portfolio](https://andres-dlt.github.io/?lang=en) · [Find Folio](https://andres-dlt.github.io/?lang=en&q=folio-rag) · [Spanish code guide](README.md#guía-del-código)
+
 [![CI](https://github.com/Andres-DLT/folio-rag/actions/workflows/ci.yml/badge.svg)](https://github.com/Andres-DLT/folio-rag/actions/workflows/ci.yml)
 [![Hit@1 on the test split](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FAndres-DLT%2Ffolio-rag%2Fmain%2Fevaluacion%2Fresultados.json&query=%24.insignia.hit1_prueba&label=Hit%401%20on%20test&color=2F6B57)](evaluacion/resultados.json)
 ![Python 3.12](https://img.shields.io/badge/python-3.12-2F6B57)
