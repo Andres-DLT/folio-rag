@@ -1,6 +1,6 @@
 # Folio
 
-**[Probar Folio con un PDF de ejemplo](https://folio-rag-andres-dlt.streamlit.app/)** · [Ficha en el portafolio](https://andres-dlt.github.io/?lang=es&q=folio-rag)
+**[Probar Folio con un PDF de ejemplo](https://folio-rag-andres-dlt.streamlit.app/)** · [Ficha en el portafolio](https://andres-dlt.github.io/?lang=es&q=folio-rag) · [English guide](README.en.md)
 
 Haz una pregunta y abre la página citada. Folio divide el texto en fragmentos y conserva la página de origen al ordenarlos por relevancia. Así puedes comprobar la evidencia aunque la respuesta parezca convincente. Usa los ejemplos para empezar sin subir archivos propios.
 
@@ -12,8 +12,6 @@ Haz una pregunta y abre la página citada. Folio divide el texto en fragmentos y
 [![Licencia MIT](https://img.shields.io/badge/licencia-MIT-2F6B57)](LICENSE)
 
 Pregunta a tus PDF y comprueba cada respuesta en la página de donde sale.
-
-**Demo:** https://folio-rag-andres-dlt.streamlit.app/ · [English](README.en.md)
 
 ![Recorrido por Folio: abre los PDF de ejemplo, responde con la cita y su página, muestra la página original resaltada, se abstiene ante una pregunta sin respuesta y abre la página Calidad](docs/demo.gif)
 

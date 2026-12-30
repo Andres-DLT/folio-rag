@@ -1,6 +1,6 @@
 # Folio
 
-[Portfolio](https://andres-dlt.github.io/?lang=en) · [Find Folio](https://andres-dlt.github.io/?lang=en&q=folio-rag) · [Spanish code guide](README.md#guía-del-código)
+[Open Folio](https://folio-rag-andres-dlt.streamlit.app/) · [Documentación en español](README.md) · [Portfolio](https://andres-dlt.github.io/?lang=en&q=folio-rag)
 
 [![CI](https://github.com/Andres-DLT/folio-rag/actions/workflows/ci.yml/badge.svg)](https://github.com/Andres-DLT/folio-rag/actions/workflows/ci.yml)
 [![Hit@1 on the test split](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FAndres-DLT%2Ffolio-rag%2Fmain%2Fevaluacion%2Fresultados.json&query=%24.insignia.hit1_prueba&label=Hit%401%20on%20test&color=2F6B57)](evaluacion/resultados.json)
@@ -9,7 +9,7 @@
 
 Ask your PDFs questions and check every answer against the page it comes from.
 
-**Demo:** https://folio-rag-andres-dlt.streamlit.app/ · [Español](README.md)
+Choose **Abrir PDF de ejemplo** and ask **¿Cada cuánto se voltea el compost?** (How often should the compost be turned?) In demo mode, look for **cada 14 días** (every 14 days) on **page 2**. Open the citation and verify that the interval refers to turning the compost. Then ask about a detail the PDF omits and check whether the app declines to answer.
 
 ![Folio walkthrough: opens the sample PDFs, answers with the quote and its page, shows the highlighted original page, abstains on an unanswerable question and opens the Quality page](docs/demo.gif)
 
