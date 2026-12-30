@@ -1,6 +1,8 @@
 # Folio
 
-[Panel del portafolio](https://andres-dlt.github.io/?lang=es) · [Ver ficha de folio-rag](https://andres-dlt.github.io/?lang=es&q=folio-rag)
+**[Probar Folio con un PDF de ejemplo](https://folio-rag-andres-dlt.streamlit.app/)** · [Ficha en el portafolio](https://andres-dlt.github.io/?lang=es&q=folio-rag)
+
+Haz una pregunta y abre la página citada. Folio divide el texto en fragmentos y conserva la página de origen al ordenarlos por relevancia. Así puedes comprobar la evidencia aunque la respuesta parezca convincente. Usa los ejemplos para empezar sin subir archivos propios.
 
 [Código](#guía-del-código) · [Inicio local](#ejecutar-en-local) · [Pruebas y evaluación](#pruebas-y-evaluación) · [Arquitectura](#arquitectura)
 
