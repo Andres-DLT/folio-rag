@@ -9,7 +9,7 @@
 
 Ask your PDFs questions and check every answer against the page it comes from.
 
-Choose **Abrir PDF de ejemplo** and ask **¿Cada cuánto se voltea el compost?** (How often should the compost be turned?) In demo mode, look for **cada 14 días** (every 14 days) on **page 2**. Open the citation and verify that the interval refers to turning the compost. Then ask about a detail the PDF omits and check whether the app declines to answer.
+Choose **Abrir los 4 PDF de ejemplo** and ask **¿Cada cuánto se voltea el compost?** (How often should the compost be turned?) In demo mode, look for **cada 14 días** (every 14 days) on **page 2**. Choose **Ver la página original** to see the highlighted passage in `manual_huerto.pdf` and verify that the interval refers to turning the compost. Then ask about a detail the PDF omits and check whether the app declines to answer.
 
 ![Folio walkthrough: opens the sample PDFs, answers with the quote and its page, shows the highlighted original page, abstains on an unanswerable question and opens the Quality page](docs/demo.gif)
 

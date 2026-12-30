@@ -30,7 +30,7 @@ Si la cita parece incorrecta, comprueba si el número impreso coincide con la po
 
 ## Prueba guiada
 
-Pulsa **Abrir PDF de ejemplo** y pregunta **¿Cada cuánto se voltea el compost?** En el modo local TF-IDF busca **cada 14 días** y abre la cita de la **página 2**. Comprueba tanto el intervalo como la acción a la que se refiere. [Hit@1](evaluacion/resultados.json) mide si la primera recuperación acierta en el conjunto evaluado. La fidelidad de la respuesta requiere otra comprobación.
+Pulsa **Abrir los 4 PDF de ejemplo** y pregunta **¿Cada cuánto se voltea el compost?** En el modo local TF-IDF busca **cada 14 días** y selecciona **Ver la página original**. Se resalta el pasaje en la **página 2** de `manual_huerto.pdf`. Comprueba tanto el intervalo como la acción a la que se refiere. [Hit@1](evaluacion/resultados.json) mide si la primera recuperación acierta en el conjunto evaluado. La fidelidad de la respuesta requiere otra comprobación.
 
 ## Qué hace
 
