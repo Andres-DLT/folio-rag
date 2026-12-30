@@ -2,6 +2,8 @@
 
 [Panel del portafolio](https://andres-dlt.github.io/?lang=es) · [Ver ficha de folio-rag](https://andres-dlt.github.io/?lang=es&q=folio-rag)
 
+[Código](#guía-del-código) · [Inicio local](#ejecutar-en-local) · [Pruebas y evaluación](#pruebas-y-evaluación) · [Arquitectura](#arquitectura)
+
 [![CI](https://github.com/Andres-DLT/folio-rag/actions/workflows/ci.yml/badge.svg)](https://github.com/Andres-DLT/folio-rag/actions/workflows/ci.yml)
 [![Hit@1 en prueba](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FAndres-DLT%2Ffolio-rag%2Fmain%2Fevaluacion%2Fresultados.json&query=%24.insignia.hit1_prueba&label=Hit%401%20en%20prueba&color=2F6B57)](evaluacion/resultados.json)
 ![Python 3.12](https://img.shields.io/badge/python-3.12-2F6B57)
@@ -21,6 +23,10 @@ Folio es una aplicación de RAG (generación aumentada por recuperación) en Pyt
 ## Guía del código
 
 Para investigar una cita incorrecta, sigue el PDF desde [`folio/ingesta.py`](folio/ingesta.py) hasta [`folio/busqueda.py`](folio/busqueda.py). Contrasta la página citada con el original y añade un caso a [`tests/`](tests/). La aplicación Streamlit arranca en [`app.py`](app.py).
+
+### Comprobación práctica
+
+Si la cita parece incorrecta, comprueba si el número impreso coincide con la posición de la página en el archivo. Repite la consulta en modo local con un PDF de ejemplo. Si la página correcta no aparece entre los pasajes recuperados, revisa la extracción y la búsqueda antes de cambiar el generador.
 
 ## Prueba guiada
 
